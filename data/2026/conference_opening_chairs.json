@@ -1,0 +1,48 @@
+[
+  {
+    "id": 1,
+    "name": "Vladimir M. Vishnevsky",
+    "slug": "vishn",
+    "affiliations": [
+      {
+        "slug": "ipu"
+      }
+    ],
+    "avatar": "/images/avatars/vishnevsky.jpg"
+  },
+  {
+    "id": 2,
+    "slug": "dharmaraja",
+    "name": "Dharmaraja Selvamuthu",
+    "affiliations": [
+      {
+        "slug": "iitd"
+      }
+    ],
+    "avatar": "/images/avatars/dharmaraja.png"
+  },
+  {
+    "id": 3,
+    "name": "Dmitry A. Novikov",
+    "slug": "novik",
+    "position": "Director",
+    "affiliations": [
+      {
+        "slug": "ipu"
+      }
+    ],
+    "avatar": "/images/avatars/dan.jpeg"
+  },
+  {
+    "id": 4,
+    "name": "Konstantin E. Samouylov",
+    "slug": "sam",
+    "position": "Director, AMCT Institute",
+    "affiliations": [
+      {
+        "slug": "rudn"
+      }
+    ],
+    "avatar": "/images/avatars/samouylov.jpg"
+  }
+]

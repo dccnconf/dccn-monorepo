@@ -1,0 +1,31 @@
+{
+  "edition": "29th",
+  "dates": "21-25 September 2026",
+  "location": "Moscow, Russia",
+  "contact": "org@dccn.ru",
+  "plenaryVideo": "https://disk.yandex.ru/d/PLTfWujj_M_Rjw",
+  "proceedingsVolume": "https://disk.360.yandex.ru/i/-sfzSYCQxhsBrA",
+  "programUpdated": "21.09.2026",
+  "plenaryRoom": "University Club",
+  "venue": {
+    "description": "The DCCN-2026 conference will be held in a hybrid mode (with physical and virtual participation) in the premises of the RUDN University.",
+    "name": "RUDN University",
+    "url": "https://eng.rudn.ru/contacts",
+    "address": "Building of Engineering and Science faculties, 115419, Moscow, Ordzhonikidze str. 3",
+    "map": "https://yandex.ru/maps/-/CDFSM4Io"
+  },
+  "overleaf": {
+    "ru": "https://www.overleaf.com/latex/templates/dccn2026-latex-ru/sddtycjtjmbx",
+    "en": "https://www.overleaf.com/latex/templates/dccn2026-latex-eng/pztfxxdfnvcm"
+  },
+  "sponsorNote": "The DCCN-2026 conference is organized under the support of the IEEE Russia Section, Communications Society Chapter (COM19).",
+  "previousEvents": [
+    { "year": "2025", "edition": "28th", "url": "https://2025.dccn.ru" },
+    { "year": "2024", "edition": "27th", "url": "https://2024.dccn.ru" },
+    { "year": "2023", "edition": "26th", "url": "https://2023.dccn.ru" },
+    { "year": "2022", "edition": "25th", "url": "https://2022.dccn.ru" },
+    { "year": "2021", "edition": "24th", "url": "https://2021.dccn.ru" },
+    { "year": "2020", "edition": "23rd", "url": "https://2020.dccn.ru" },
+    { "year": "2019", "edition": "22nd", "url": "http://2019.dccn.ru" }
+  ]
+}

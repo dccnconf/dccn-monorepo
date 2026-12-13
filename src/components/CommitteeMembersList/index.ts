@@ -1,0 +1,1 @@
+export { CommitteeMembersList } from "./CommitteeMembersList";

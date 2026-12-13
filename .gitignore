@@ -1,0 +1,17 @@
+/tmp
+/out-tsc
+/node_modules
+/dist
+/coverage
+/.next
+next-env.d.ts
+*.tsbuildinfo
+*.log
+/.pnp
+.pnp.js
+/.idea
+.DS_Store
+.env
+.env.*
+!.env.example
+/.vscode/*

@@ -1,0 +1,1 @@
+export { VideoConfCard } from "./VideoConfCard";

@@ -1,0 +1,1 @@
+export { SponsorsImageGallery } from "./SponsorsImageGallery";
