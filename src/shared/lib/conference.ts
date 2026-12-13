@@ -1,6 +1,7 @@
-import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { readFileSync } from "node:fs";
 import { z } from "zod";
+
 const year = "2026";
 const root = join(process.cwd(), "data", year);
 export const readData = (file: string) => {

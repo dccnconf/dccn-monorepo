@@ -1,26 +1,27 @@
-import type { VideoLink } from "@shared/lib/program";
-import { faWindows, faYoutube } from "@fortawesome/free-brands-svg-icons";
 import { faVideo } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-export const VideoConfLink = ({
-  link,
-  className = "",
-  linkClassName = "text-blue-500 text-lg",
-}: {
+import { Link } from "@shared/ui/Link";
+import type { VideoLink } from "@shared/lib/program";
+import { faWindows, faYoutube } from "@fortawesome/free-brands-svg-icons";
+
+type Props = {
   link: VideoLink;
   className?: string;
-  linkClassName?: string;
-}) => {
+};
+
+export const VideoConfLink = ({ link, className = "" }: Props) => {
   return (
     <div className={className}>
-      <a
+      <Link
+        variant="text"
+        isExternal
         href={link.url}
         target="_blank"
-        className={`${linkClassName} cursor-pointer hover:underline`}
+        className="text-lg cursor-pointer"
       >
         <FontAwesomeIcon icon={getLinkIcon(link)} className={getLinkIconClassName(link)} />
         {link.text}
-      </a>
+      </Link>
     </div>
   );
 };

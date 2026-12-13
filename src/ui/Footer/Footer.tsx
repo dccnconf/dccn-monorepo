@@ -1,19 +1,25 @@
-import { default as Link } from "next/link";
-import { useConference, usePath } from "@ui/ConferenceContext";
+import { Flex } from "@shared/ui/Flex";
+import { Link } from "@shared/ui/Link";
 import { menus } from "@ui/navigation";
+import { useConference, usePath } from "@ui/ConferenceContext";
+
 export const Footer = () => {
-  const site = useConference(),
-    path = usePath();
+  const site = useConference();
+  
+  const path = usePath();
+  
   const { conference, program } = menus(site);
+  
   const groups = [
     { label: "Conference", href: "", items: conference },
     { label: "Authors", href: "/authors", items: [] },
     { label: "Program", href: "/program", items: program },
     { label: "Support", href: "/support", items: [] },
   ];
+  
   return (
     <div className="pt-12 pb-8 container px-8 mx-auto xl:w-3/4">
-      <div className="flex flex-col md:flex-row items-start">
+      <Flex direction="column" align="start" className="md:flex-row">
         <div className="sm:w-1/2 order-2 md:order-1 mt-8 sm:mt-0 text-gray-500">
           <Link href={path()} className="hover:underline leading-7 font-medium lg:text-xl">
             <img
@@ -49,7 +55,7 @@ export const Footer = () => {
             </div>
           ))}
         </nav>
-      </div>
+      </Flex>
     </div>
   );
 };

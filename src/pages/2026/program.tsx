@@ -1,45 +1,68 @@
+import { clsx } from "clsx";
+import { conference } from "@shared/lib/conference";
 import { Layout } from "@ui/Layout";
 import { ProgramOverview } from "@ui/ProgramOverview";
 import { ProgramPlenary } from "@ui/ProgramPlenary";
 import { TrackProgram } from "@ui/TrackProgram";
-import { conference } from "@shared/lib/conference";
-import { program, plenaries } from "@shared/lib/program";
+import { Typography } from "@shared/ui/Typography";
 import { colors, date } from "@shared/lib/format";
+import { plenaries, program } from "@shared/lib/program";
+
+type Props = ReturnType<typeof getStaticProps>["props"];
+
 export const getStaticProps = () => {
   const site = conference();
   return { props: { site, program: program(site), plenaries: plenaries() } };
 };
-const ProgramPage = ({ site, program, plenaries }: ReturnType<typeof getStaticProps>["props"]) => {
+const ProgramPage = ({ site, program, plenaries }: Props) => {
   return (
     <Layout site={site} title="Schedule" active="program">
       <section className="container mx-auto md:w-3/4 px-4 md:px-0" id="top">
-        <h1 className="h2 mt-8">Conference Schedule</h1>
+        <Typography as="h1" variant="heading" className="mt-8">
+          Conference Schedule
+        </Typography>
         <ProgramOverview days={program.days} />
       </section>
       <section className="my-12 pt-4 pb-12" id="plenary">
         {plenaries.map((day) => (
           <div key={day.date} className="container mx-auto md:w-3/4 px-4 md:px-0">
-            <h2 className="h2 text-4xl leading-tight">Plenary Session</h2>
-            <h3 className="text-2xl font-extrabold text-indigo-600 text-center leading-tight">
+            <Typography as="h2" variant="heading" className="text-4xl leading-tight">
+              Plenary Session
+            </Typography>
+            <Typography
+              as="h3"
+              className="text-2xl font-extrabold text-indigo-600 text-center leading-tight"
+            >
               {date(day.date, "long")}
-            </h3>
-            <h4 className="text-xl font-bold text-center leading-tight mt-0 text-gray-500">
+            </Typography>
+            <Typography
+              as="h4"
+              className="text-xl font-bold text-center leading-tight mt-0 text-gray-500"
+            >
               {site.plenaryRoom}
-            </h4>
+            </Typography>
             <ProgramPlenary schedule={day} />
           </div>
         ))}
       </section>
       {site.tracks.map((track) => (
-        <section className={`pt-4 pb-12 ${colors(track).bg}`} id={track.slug} key={track.slug}>
+        <section className={clsx("pt-4 pb-12", colors(track).bg)} id={track.slug} key={track.slug}>
           <div className="container mx-auto md:w-3/4 px-4 md:px-8 my-12">
-            <h2 className="h2 text-4xl leading-tight">Track {track.letter}</h2>
-            <h3 className="text-2xl font-bold text-center leading-tight mt-0 text-gray-600">
+            <Typography as="h2" variant="heading" className="text-4xl leading-tight">
+              Track {track.letter}
+            </Typography>
+            <Typography
+              as="h3"
+              className="text-2xl font-bold text-center leading-tight mt-0 text-gray-600"
+            >
               {track.name}
-            </h3>
-            <h4 className="text-xl font-bold text-center leading-tight mt-0 text-gray-500">
+            </Typography>
+            <Typography
+              as="h4"
+              className="text-xl font-bold text-center leading-tight mt-0 text-gray-500"
+            >
               Room {track.room}
-            </h4>
+            </Typography>
             <TrackProgram
               track={track}
               sessions={program.sessions.filter((s) => s.track === track.slug)}

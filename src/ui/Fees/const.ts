@@ -1,0 +1,1 @@
+export const FEE_TABLE_COLUMNS = ["PARTICIPANTS", "NO IEEE MEMBERSHIP", "IEEE MEMBER"] as const;

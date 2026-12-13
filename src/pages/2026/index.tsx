@@ -1,16 +1,21 @@
-import { Typography } from "@shared/ui/Typography";
-import { conference } from "@shared/lib/conference";
-import { Layout } from "@ui/Layout";
-import { Hero } from "@ui/Hero";
-import { CommitteeMembersList } from "@ui/CommitteeMembersList";
 import { About } from "@ui/About";
-import { Timeline } from "@ui/Timeline";
+import { CommitteeMembersList } from "@ui/CommitteeMembersList";
+import { conference } from "@shared/lib/conference";
 import { Fees } from "@ui/Fees";
-import { SponsorsImageGallery } from "@ui/SponsorsImageGallery";
-import { Venue } from "@ui/Venue";
-import { TpcMembersList } from "@ui/TpcMembersList";
-import { KeynoteSpeakers } from "@ui/KeynoteSpeakers";
+import { Flex } from "@shared/ui/Flex";
+import { Hero } from "@ui/Hero";
 import { home } from "@shared/lib/home";
+import { KeynoteSpeakers } from "@ui/KeynoteSpeakers";
+import { Layout } from "@ui/Layout";
+import { Link } from "@shared/ui/Link";
+import { SponsorsImageGallery } from "@ui/SponsorsImageGallery";
+import { Timeline } from "@ui/Timeline";
+import { TpcMembersList } from "@ui/TpcMembersList";
+import { Typography } from "@shared/ui/Typography";
+import { Venue } from "@ui/Venue";
+
+type Props = ReturnType<typeof getStaticProps>["props"];
+
 export const getStaticProps = () => {
   return { props: { site: conference(), ...home() } };
 };
@@ -24,7 +29,7 @@ const Home = ({
   tpcMembers,
   sponsors,
   fees,
-}: ReturnType<typeof getStaticProps>["props"]) => {
+}: Props) => {
   return (
     <Layout site={site} active="conference">
       <div className="lg:pb-12">
@@ -70,15 +75,16 @@ const Home = ({
         </Typography>
         <div className="container mx-auto px-4 pb-12 lg:w-1/2">
           <Fees className="mt-8" fees={fees} />
-          <p className="md:leading-7 md:text-xl md:mx-auto text-gray-700 mt-4 font-bold">
-            <a
+          <Typography className="md:leading-7 md:text-xl md:mx-auto text-gray-700 mt-4 font-bold">
+            <Link
+              isExternal
+              variant="indigo"
               href={`/${site.year}/downloads/payment_details.pdf`}
               target="_blank"
-              className="text-indigo-700"
             >
               Payment details
-            </a>
-          </p>
+            </Link>
+          </Typography>
         </div>
       </section>
       <section id="committee" className="pt-12">
@@ -99,9 +105,9 @@ const Home = ({
             <Typography as="h3" variant="subheading">
               Organizers & sponsors
             </Typography>
-            <p className="md:leading-7 md:text-xl md:mx-auto text-gray-700 lg:w-3/4 text-center mt-4">
+            <Typography className="md:leading-7 md:text-xl md:mx-auto text-gray-700 lg:w-3/4 text-center mt-4">
               {site.sponsorNote}
-            </p>
+            </Typography>
             <SponsorsImageGallery
               organizations={sponsors}
               className="mt-8 mb-12 container mx-auto md:w-3/5"
@@ -120,15 +126,15 @@ const Home = ({
           <Typography as="h2" variant="heading">
             Previous Events
           </Typography>
-          <div className="flex flex-col-reverse justify-center items-center xl:flex-row">
+          <Flex direction="column-reverse" justify="center" align="center" className="xl:flex-row">
             <div className="py-12 text-gray-600 xl:w-1/2 ">
               <ul className="text-center list-disc ml-8 mt-8 m-auto text-xl xl:text-justify">
                 {site.previousEvents.map((event) => (
                   <li className="mb-4" key={event.year}>
-                    <a href={event.url} target="_blank" className="text-blue-500 hover:underline">
+                    <Link variant="text" isExternal href={event.url} target="_blank">
                       {event.edition} International Conference on Distributed Computer and
                       Communication Networks DCCN {event.year}
-                    </a>
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -136,7 +142,7 @@ const Home = ({
             <div className="self-center w-1/4 ml-4 shrink-0">
               <img src={`/${site.year}/images/dccn-logo.png`} alt="DCCN logotype" />
             </div>
-          </div>
+          </Flex>
         </div>
       </section>
     </Layout>

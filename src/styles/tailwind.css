@@ -1,26 +1,6 @@
 @tailwind base;
 @tailwind components;
 
-p {
-  @apply mb-4;
-}
-
-.text-link {
-  @apply text-blue-400;
-}
-
-.article-text p {
-  @apply mb-8;
-}
-
-.article-text ul {
-  @apply list-disc ml-8 mb-8;
-}
-
-.article-text blockquote {
-  @apply text-2xl italic p-4 bg-gray-200 from-gray-800 mb-8;
-}
-
 /* COMMON HEADERS */
 .h2 {
   @apply text-center font-extrabold text-3xl;
@@ -42,6 +22,10 @@ p {
   .h4 {
     @apply text-2xl mt-8;
   }
+}
+
+.markdown-box p {
+  @apply mb-4;
 }
 
 .markdown-box ul {

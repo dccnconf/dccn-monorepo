@@ -1,6 +1,7 @@
-import { z } from "zod";
 import { load } from "./conference";
+import { z } from "zod";
 import { committees, speakers } from "./people";
+
 const price = z.object({
   ieeeMember: z.boolean(),
   price: z.union([z.number(), z.string()]),

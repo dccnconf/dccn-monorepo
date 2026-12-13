@@ -1,6 +1,7 @@
 import { strict as assert } from "node:assert";
-import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
+import { existsSync, readFileSync } from "node:fs";
+
 const root = "/2026";
 const pages = new Map();
 const readPage = (route) => {

@@ -1,8 +1,14 @@
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faCheck } from "@fortawesome/free-solid-svg-icons";
+import { clsx } from "clsx";
 import { date } from "@shared/lib/format";
+import { faCheck } from "@fortawesome/free-solid-svg-icons";
+import { Flex } from "@shared/ui/Flex";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import type { Home } from "@shared/lib/home";
-export const Timeline = ({ deadlines, today }: Pick<Home, "deadlines" | "today">) => {
+import { Typography } from "@shared/ui/Typography";
+
+type Props = Pick<Home, "deadlines" | "today">;
+
+export const Timeline = ({ deadlines, today }: Props) => {
   return (
     <div className="relative">
       <div className="border-r-4 border-gray-400 absolute h-full top-0 left-[22px]" />
@@ -12,22 +18,30 @@ export const Timeline = ({ deadlines, today }: Pick<Home, "deadlines" | "today">
           const near = Date.parse(item.date) - Date.parse(today) < 10 * 86400000;
           const color = passed ? "text-indigo-300" : near ? "text-indigo-700" : "text-indigo-600";
           return (
-            <li key={item.date} className="mb-6 flex items-center">
-              <div
-                className={`${passed ? "bg-indigo-200" : "bg-gray-300"} h-12 w-12 rounded-full flex items-center justify-center z-10`}
+            <Flex as="li" key={item.date} align="center" className="mb-6">
+              <Flex
+                align="center"
+                justify="center"
+                className={clsx(
+                  "h-12 w-12 rounded-full z-10",
+                  passed ? "bg-indigo-200" : "bg-gray-300",
+                )}
               >
                 {passed && <FontAwesomeIcon icon={faCheck} size="lg" className="text-white" />}
-              </div>
+              </Flex>
               <div className="flex-grow pl-8 lg:flex lg:items-center w-2/5">
                 <div className="lg:w-64 shrink-0">
                   {item.oldDate && (
-                    <h3 className={`font-extrabold md:text-xl line-through opacity-60 ${color}`}>
+                    <Typography
+                      as="h3"
+                      className={clsx("font-extrabold md:text-xl line-through opacity-60", color)}
+                    >
                       {date(item.oldDate)}
-                    </h3>
+                    </Typography>
                   )}
-                  <h3 className={`font-extrabold text-xl md:text-2xl ${color}`}>
+                  <Typography as="h3" className={clsx("font-extrabold text-xl md:text-2xl", color)}>
                     {date(item.date)}
-                  </h3>
+                  </Typography>
                 </div>
                 <div className="mt-2 lg:mt-0 text-gray-500 text-lg font-bold">
                   {item.events.map((event) => (
@@ -42,7 +56,7 @@ export const Timeline = ({ deadlines, today }: Pick<Home, "deadlines" | "today">
                   ))}
                 </div>
               </div>
-            </li>
+            </Flex>
           );
         })}
       </ul>

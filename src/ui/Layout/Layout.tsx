@@ -1,9 +1,10 @@
-import { default as Head } from "next/head";
-import type { ReactNode } from "react";
 import type { Conference } from "@shared/lib/conference";
 import { ConferenceContext } from "@ui/ConferenceContext";
-import { Navbar } from "@ui/Navbar";
 import { Footer } from "@ui/Footer";
+import { default as Head } from "next/head";
+import { Navbar } from "@ui/Navbar";
+import type { ReactNode } from "react";
+
 export type Section = "conference" | "authors" | "program" | "support";
 type Props = {
   site: Conference;

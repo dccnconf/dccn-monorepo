@@ -1,3 +1,6 @@
+import type { Conference } from "@shared/lib/conference";
+import { trackIcons } from "@shared/lib/format";
+import { faCalendarAlt, faStar } from "@fortawesome/free-regular-svg-icons";
 import {
   faCalendarDay,
   faCoins,
@@ -5,9 +8,7 @@ import {
   faLocationArrow,
   faUserFriends,
 } from "@fortawesome/free-solid-svg-icons";
-import { faCalendarAlt, faStar } from "@fortawesome/free-regular-svg-icons";
-import { trackIcons } from "@shared/lib/format";
-import type { Conference } from "@shared/lib/conference";
+
 export const menus = ({ year, tracks }: Conference) => {
   return {
     conference: [

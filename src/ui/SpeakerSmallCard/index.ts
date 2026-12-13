@@ -1,1 +1,2 @@
-export { SpeakerSmallCard, ChairSmallCard } from "./SpeakerSmallCard";
+export { SpeakerSmallCard } from "./SpeakerSmallCard";
+export { ChairSmallCard } from "./ChairSmallCard";

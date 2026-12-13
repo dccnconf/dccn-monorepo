@@ -1,34 +1,40 @@
-import { default as Link } from "next/link";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faClock } from "@fortawesome/free-regular-svg-icons";
 import { faAngleUp } from "@fortawesome/free-solid-svg-icons";
-import type { Track } from "@shared/lib/conference";
+import { faClock } from "@fortawesome/free-regular-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { Link } from "@shared/ui/Link";
 import type { Program } from "@shared/lib/program";
-import { date, time } from "@shared/lib/format";
+import type { Track } from "@shared/lib/conference";
+import { Typography } from "@shared/ui/Typography";
 import { VideoConfLink } from "@ui/VideoConfLink";
-export const TrackProgram = ({
-  track,
-  sessions,
-}: {
+import { date, time } from "@shared/lib/format";
+
+type Props = {
   track: Track;
   sessions: Program["sessions"];
-}) => {
+};
+
+export const TrackProgram = ({ track, sessions }: Props) => {
   return sessions.map((session) => (
     <div key={session.slug} id={session.slug}>
-      <h5 className="text-2xl font-extrabold mt-8 mb-1 leading-tight">
+      <Typography as="h5" className="text-2xl font-extrabold mt-8 mb-1 leading-tight">
         Session {session.name} (Room {track.room})
-      </h5>
-      <p className="text-lg font-extrabold mt-0 text-indigo-600 leading-tight mb-2">
+      </Typography>
+      <Typography className="text-lg font-extrabold mt-0 text-indigo-600 leading-tight mb-2">
         {date(session.date, "track")},{" "}
         <span className="ml-3">
           {time(session.start)} - {time(session.end)}
         </span>
-      </p>
+      </Typography>
       {session.links.map((link) => (
         <VideoConfLink key={link.url} link={link} className="my-6" />
       ))}
       <div className="sm:flex mt-4 mb-2">
-        <h6 className="text-lg font-extrabold text-gray-600 leading-tight mb-1 sm:mb-0">Chairs:</h6>
+        <Typography
+          as="h6"
+          className="text-lg font-extrabold text-gray-600 leading-tight mb-1 sm:mb-0"
+        >
+          Chairs:
+        </Typography>
         <ul className="pl-4 mb-4 list-disc sm:pl-0 sm:mb-0 sm:list-none sm:flex">
           {session.chairs.map((chair, index) => (
             <li key={chair.slug} className="mb-0 text-gray-700 font-medium leading-5 sm:ml-2">
@@ -54,8 +60,9 @@ export const TrackProgram = ({
               </td>
               <td className="border border-gray-300 px-2 text-gray-700 leading-tight py-2 break-words">
                 <Link
+                  variant="text"
                   prefetch={false}
-                  className="text-blue-500 hover:underline"
+
                   href={lecture.href}
                 >
                   {lecture.title}
@@ -66,12 +73,12 @@ export const TrackProgram = ({
           ))}
         </tbody>
       </table>
-      <p className="mt-2 mb-10">
-        <a className="text-blue-500 hover:underline" href="#top">
+      <Typography className="mt-2 mb-10">
+        <Link variant="text" isExternal href="#top">
           <FontAwesomeIcon icon={faAngleUp} className="mr-1" />
           Back to top
-        </a>
-      </p>
+        </Link>
+      </Typography>
     </div>
   ));
 };

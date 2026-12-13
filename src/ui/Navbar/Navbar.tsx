@@ -1,13 +1,19 @@
-import { useState, useRef, useEffect } from "react";
-import { default as Link } from "next/link";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { clsx } from "clsx";
 import { faEnvelope } from "@fortawesome/free-regular-svg-icons";
+import { Flex } from "@shared/ui/Flex";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { Link } from "@shared/ui/Link";
+import { menus } from "@ui/navigation";
+import type { Section } from "@ui/Layout";
+import { Typography } from "@shared/ui/Typography";
 import { faBars, faChevronDown, faXmark } from "@fortawesome/free-solid-svg-icons";
 import { useConference, usePath } from "@ui/ConferenceContext";
-import type { Section } from "@ui/Layout";
-import { menus } from "@ui/navigation";
+import { useEffect, useRef, useState } from "react";
+
+type Props = { active: Section };
+
 type Menu = "conference" | "program";
-export const Navbar = ({ active }: { active: Section }) => {
+export const Navbar = ({ active }: Props) => {
   const site = useConference();
   const path = usePath();
   const [open, setOpen] = useState<Menu | "mobile" | null>(null);
@@ -36,7 +42,10 @@ export const Navbar = ({ active }: { active: Section }) => {
     </Link>
   );
   const style = (section: Section) => {
-    return `${active === section ? "text-gray-900" : "text-gray-500"} text-base leading-6 font-medium hover:text-gray-900 transition duration-150`;
+    return clsx(
+      "text-base leading-6 font-medium hover:text-gray-900 transition duration-150",
+      active === section ? "text-gray-900" : "text-gray-500",
+    );
   };
   const items = (menu: Menu) => {
     return menus(site)[menu].map((item) => (
@@ -48,8 +57,10 @@ export const Navbar = ({ active }: { active: Section }) => {
       >
         <FontAwesomeIcon icon={item.icon} size="lg" className="text-indigo-600 mx-1" />
         <div>
-          <p className="text-base leading-6 font-medium text-gray-900 mb-1">{item.label}</p>
-          <p className="hidden md:block text-sm text-gray-500 mb-0">{item.comment}</p>
+          <Typography className="text-base leading-6 font-medium text-gray-900 mb-1">
+            {item.label}
+          </Typography>
+          <Typography className="hidden md:block text-sm text-gray-500">{item.comment}</Typography>
         </div>
       </Link>
     ));
@@ -69,7 +80,10 @@ export const Navbar = ({ active }: { active: Section }) => {
         </button>
         {open === menu && (
           <div
-            className={`absolute mt-3 w-screen max-w-md rounded-lg shadow-lg overflow-auto max-h-[80vh] lg:left-1/2 lg:-translate-x-1/2 ${menu === "program" ? "right-0 lg:right-auto" : "left-0"}`}
+            className={clsx(
+              "absolute mt-3 w-screen max-w-md rounded-lg shadow-lg overflow-auto max-h-[80vh] lg:left-1/2 lg:-translate-x-1/2",
+              menu === "program" ? "right-0 lg:right-auto" : "left-0",
+            )}
           >
             <div className="grid gap-8 bg-white p-8">{items(menu)}</div>
             {menu === "conference" && (
@@ -89,7 +103,11 @@ export const Navbar = ({ active }: { active: Section }) => {
   };
   return (
     <div ref={container} className="relative bg-white mx-auto px-4 sm:px-6">
-      <div className="flex justify-between items-center border-b-2 border-gray-100 py-6 md:justify-start md:space-x-10">
+      <Flex
+        justify="between"
+        align="center"
+        className="border-b-2 border-gray-100 py-6 md:justify-start md:space-x-10"
+      >
         <div className="lg:w-0 lg:flex-1">{brand}</div>
         <button
           type="button"
@@ -113,7 +131,7 @@ export const Navbar = ({ active }: { active: Section }) => {
           </Link>
         </nav>
         <div className="hidden md:flex md:flex-1 lg:w-0" />
-      </div>
+      </Flex>
       {open === "mobile" && (
         <nav className="absolute inset-x-2 md:hidden bg-white rounded-lg shadow-lg p-6 max-h-[80vh] overflow-auto">
           {(active === "conference" || active === "program") && (

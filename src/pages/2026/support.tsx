@@ -1,10 +1,15 @@
 import { conference } from "@shared/lib/conference";
-import { Layout } from "@ui/Layout";
 import { EmptyPagePlaceholder } from "@ui/EmptyPagePlaceholder";
+import { Layout } from "@ui/Layout";
+import { Link } from "@shared/ui/Link";
+import { Typography } from "@shared/ui/Typography";
+
+type Props = ReturnType<typeof getStaticProps>["props"];
+
 export const getStaticProps = () => {
   return { props: { site: conference() } };
 };
-const SupportPage = ({ site }: ReturnType<typeof getStaticProps>["props"]) => {
+const SupportPage = ({ site }: Props) => {
   return (
     <Layout site={site} active="support" title="Support">
       <section className="container mx-auto md:w-3/4 px-4 md:px-0" id="contact">
@@ -13,15 +18,24 @@ const SupportPage = ({ site }: ReturnType<typeof getStaticProps>["props"]) => {
           imageAlt="Envelope image"
           scale="2/5"
         >
-          <h1 className="h2">Contact Us</h1>
-          <p className="text-gray-800 text-xl text-center md:text-left px-4 md:px-0">
+          <Typography as="h1" variant="heading">
+            Contact Us
+          </Typography>
+          <Typography
+            variant="body"
+            className="text-gray-800 text-center md:text-left px-4 md:px-0"
+          >
             If you have any questions, please write us:
             <br />
-            <a href={`mailto:${site.contact}`} className="text-blue-600 hover:underline">
+            <Link
+              isExternal
+              href={`mailto:${site.contact}`}
+              className="text-blue-600 hover:underline"
+            >
               {site.contact}
-            </a>
+            </Link>
             .
-          </p>
+          </Typography>
         </EmptyPagePlaceholder>
       </section>
     </Layout>

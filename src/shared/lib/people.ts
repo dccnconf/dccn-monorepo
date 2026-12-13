@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { load, lookup } from "./conference";
+
 const organization = z.object({
   slug: z.string(),
   name: z.string(),

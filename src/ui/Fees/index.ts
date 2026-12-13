@@ -1,1 +1,2 @@
-export { Fees, FeesTable } from "./Fees";
+export { Fees } from "./Fees";
+export { FeesTable } from "./FeesTable";

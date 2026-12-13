@@ -1,5 +1,6 @@
 import type { Track } from "./conference";
 import { faDesktop, faNetworkWired, faWaveSquare } from "@fortawesome/free-solid-svg-icons";
+
 const clock = new Intl.DateTimeFormat("en-GB", {
   hour: "2-digit",
   minute: "2-digit",

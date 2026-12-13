@@ -1,12 +1,12 @@
 import type { KeynoteSpeaker } from "@shared/lib/people";
 import { KeynoteSpeakerCard } from "@ui/KeynoteSpeakerCard";
-export const KeynoteSpeakers = ({
-  speakers,
-  className = "",
-}: {
+
+type Props = {
   speakers: KeynoteSpeaker[];
   className?: string;
-}) => {
+};
+
+export const KeynoteSpeakers = ({ speakers, className = "" }: Props) => {
   return (
     <div className={className}>
       <div className="grid grid-flow-row grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-12">

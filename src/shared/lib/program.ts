@@ -1,8 +1,9 @@
+import type { Conference } from "./conference";
+import { talk } from "./keynotes";
 import { z } from "zod";
 import { load, lookup } from "./conference";
-import type { Conference } from "./conference";
-import { speakers, openingChairs } from "./people";
-import { talk } from "./keynotes";
+import { openingChairs, speakers } from "./people";
+
 const ref = z.object({ slug: z.string() });
 const time = z.iso.datetime({ offset: true, precision: -1 });
 const videoLink = z.object({
@@ -162,8 +163,8 @@ export const program = ({ year, tracks }: Conference) => {
             : `/${year}/papers/${String(paper.id)}`,
       };
     });
-    const first = lectures[0],
-      last = lectures.at(-1);
+    const first = lectures[0];
+    const last = lectures.at(-1);
     if (!first || !last) throw new Error(`Empty session ${item.slug}`);
     return [
       {
