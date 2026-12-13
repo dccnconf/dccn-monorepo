@@ -1,6 +1,6 @@
-import { conference } from "@lib/conference";
-import { Layout } from "@components/Layout";
-import { CFP } from "@components/CFP";
+import { conference } from "@shared/lib/conference";
+import { Layout } from "@ui/Layout";
+import { CFP } from "@ui/CFP";
 export const getStaticProps = () => {
   return { props: { site: conference() } };
 };

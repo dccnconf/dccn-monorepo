@@ -2,10 +2,10 @@ import type { GetStaticPropsContext } from "next";
 import { default as Link } from "next/link";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faClock } from "@fortawesome/free-regular-svg-icons";
-import { Layout } from "@components/Layout";
-import { conference } from "@lib/conference";
-import { paperIds, paperDetail } from "@lib/program";
-import { time, date } from "@lib/format";
+import { Layout } from "@ui/Layout";
+import { conference } from "@shared/lib/conference";
+import { paperIds, paperDetail } from "@shared/lib/program";
+import { time, date } from "@shared/lib/format";
 export const getStaticPaths = () => {
   return {
     paths: paperIds().map((id) => ({ params: { id } })),

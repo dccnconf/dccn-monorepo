@@ -1,10 +1,10 @@
-import { Layout } from "@components/Layout";
-import { ProgramOverview } from "@components/ProgramOverview";
-import { ProgramPlenary } from "@components/ProgramPlenary";
-import { TrackProgram } from "@components/TrackProgram";
-import { conference } from "@lib/conference";
-import { program, plenaries } from "@lib/program";
-import { colors, date } from "@lib/format";
+import { Layout } from "@ui/Layout";
+import { ProgramOverview } from "@ui/ProgramOverview";
+import { ProgramPlenary } from "@ui/ProgramPlenary";
+import { TrackProgram } from "@ui/TrackProgram";
+import { conference } from "@shared/lib/conference";
+import { program, plenaries } from "@shared/lib/program";
+import { colors, date } from "@shared/lib/format";
 export const getStaticProps = () => {
   const site = conference();
   return { props: { site, program: program(site), plenaries: plenaries() } };

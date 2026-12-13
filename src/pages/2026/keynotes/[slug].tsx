@@ -1,13 +1,13 @@
-import { Layout } from "@components/Layout";
+import { Layout } from "@ui/Layout";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faFilePdf, faStar } from "@fortawesome/free-regular-svg-icons";
-import { SpeakerSmallCard } from "@components/SpeakerSmallCard";
-import { KeynoteSpeakerCard } from "@components/KeynoteSpeakerCard";
+import { SpeakerSmallCard } from "@ui/SpeakerSmallCard";
+import { KeynoteSpeakerCard } from "@ui/KeynoteSpeakerCard";
 import { default as Markdown } from "react-markdown";
 import type { GetStaticPropsContext } from "next";
-import { conference } from "@lib/conference";
-import { speakers } from "@lib/people";
-import { keynote as loadKeynote } from "@lib/keynotes";
+import { conference } from "@shared/lib/conference";
+import { speakers } from "@shared/lib/people";
+import { keynote as loadKeynote } from "@shared/lib/keynotes";
 export const getStaticPaths = () => {
   return {
     paths: speakers()

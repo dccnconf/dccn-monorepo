@@ -1,6 +1,6 @@
-import { conference } from "@lib/conference";
-import { Layout } from "@components/Layout";
-import { EmptyPagePlaceholder } from "@components/EmptyPagePlaceholder";
+import { conference } from "@shared/lib/conference";
+import { Layout } from "@ui/Layout";
+import { EmptyPagePlaceholder } from "@ui/EmptyPagePlaceholder";
 export const getStaticProps = () => {
   return { props: { site: conference() } };
 };
