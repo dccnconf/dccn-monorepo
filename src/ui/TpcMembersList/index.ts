@@ -1,1 +1,1 @@
-export { TpcMembersList } from "./TpcMembersList";
+export { TpcMembersList } from "./components/TpcMembersList/TpcMembersList";

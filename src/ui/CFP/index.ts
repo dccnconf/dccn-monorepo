@@ -1,1 +1,1 @@
-export { CFP } from "./CFP";
+export { CFP } from "./components/CFP/CFP";

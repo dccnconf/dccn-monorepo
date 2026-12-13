@@ -1,1 +1,1 @@
-export { Venue } from "./Venue";
+export { Venue } from "./components/Venue/Venue";

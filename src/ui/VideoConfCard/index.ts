@@ -1,1 +1,1 @@
-export { VideoConfCard } from "./VideoConfCard";
+export { VideoConfCard } from "./components/VideoConfCard/VideoConfCard";

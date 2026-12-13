@@ -1,1 +1,0 @@
-export { KeynoteSpeakerCard } from "./KeynoteSpeakerCard";

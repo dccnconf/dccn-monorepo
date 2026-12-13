@@ -1,7 +1,7 @@
 import { default as globals } from "globals";
 import { default as js } from "@eslint/js";
-import { oneComponentPerFile } from "./eslint/one-component-per-file.mjs";
 import { default as prettier } from "eslint-config-prettier/flat";
+import { default as react } from "eslint-plugin-react";
 import { default as tseslint } from "typescript-eslint";
 import { defineConfig, globalIgnores } from "eslint/config";
 
@@ -35,10 +35,43 @@ export default defineConfig(
   prettier,
   {
     files: ["src/**/*.tsx"],
-    plugins: {
-      local: { rules: { "one-component-per-file": oneComponentPerFile } },
+    plugins: { react },
+    settings: { react: { version: "detect" } },
+    rules: { "react/no-multi-comp": "error" },
+  },
+  {
+    files: ["src/ui/*/components/**/*.{ts,tsx}"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            {
+              regex: "^\\.\\./\\.\\./\\.\\./",
+              message:
+                'Use an alias ("@ui/...", "@shared/...") for imports that leave this component folder.',
+            },
+          ],
+        },
+      ],
     },
-    rules: { "local/one-component-per-file": "error" },
+  },
+  {
+    files: ["src/ui/*/*.{ts,tsx}"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            {
+              regex: "^\\.\\./",
+              message:
+                'Use an alias ("@ui/...", "@shared/...") for imports that leave this folder.',
+            },
+          ],
+        },
+      ],
+    },
   },
   {
     rules: {

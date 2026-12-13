@@ -1,1 +1,1 @@
-export { ProgramPlenary } from "./ProgramPlenary";
+export { ProgramPlenary } from "./components/ProgramPlenary/ProgramPlenary";

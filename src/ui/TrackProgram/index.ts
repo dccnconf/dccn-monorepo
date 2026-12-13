@@ -1,1 +1,1 @@
-export { TrackProgram } from "./TrackProgram";
+export { TrackProgram } from "./components/TrackProgram/TrackProgram";

@@ -1,1 +1,1 @@
-export { CommitteeMembersList } from "./CommitteeMembersList";
+export { CommitteeMembersList } from "./components/CommitteeMembersList/CommitteeMembersList";

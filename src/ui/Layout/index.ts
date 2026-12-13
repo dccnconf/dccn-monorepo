@@ -1,2 +1,2 @@
-export { Layout } from "./Layout";
-export type { Section } from "./Layout";
+export { Layout } from "./components/Layout/Layout";
+export type { Section } from "./components/Layout/Layout";

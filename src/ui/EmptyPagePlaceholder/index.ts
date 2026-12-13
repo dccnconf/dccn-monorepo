@@ -1,1 +1,1 @@
-export { EmptyPagePlaceholder } from "./EmptyPagePlaceholder";
+export { EmptyPagePlaceholder } from "./components/EmptyPagePlaceholder/EmptyPagePlaceholder";

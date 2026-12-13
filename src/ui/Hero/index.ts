@@ -1,1 +1,1 @@
-export { Hero } from "./Hero";
+export { Hero } from "./components/Hero/Hero";

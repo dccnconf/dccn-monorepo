@@ -1,1 +1,1 @@
-export { ProgramOverview } from "./ProgramOverview";
+export { ProgramOverview } from "./components/ProgramOverview/ProgramOverview";

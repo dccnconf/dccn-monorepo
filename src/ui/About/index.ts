@@ -1,1 +1,1 @@
-export { About } from "./About";
+export { About } from "./components/About/About";

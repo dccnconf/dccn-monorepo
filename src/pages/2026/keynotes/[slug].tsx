@@ -2,13 +2,13 @@ import type { Components } from "react-markdown";
 import { conference } from "@shared/lib/conference";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import type { GetStaticPropsContext } from "next";
-import { KeynoteSpeakerCard } from "@ui/KeynoteSpeakerCard";
+import { KeynoteSpeakerCard } from "@ui/KeynoteSpeakers";
 import { Layout } from "@ui/Layout";
 import { Link } from "@shared/ui/Link";
 import { keynote as loadKeynote } from "@shared/lib/keynotes";
 import { default as Markdown } from "react-markdown";
 import { speakers } from "@shared/lib/people";
-import { SpeakerSmallCard } from "@ui/SpeakerSmallCard";
+import { SpeakerSmallCard } from "@ui/KeynoteSpeakers";
 import { Typography } from "@shared/ui/Typography";
 import { faFilePdf, faStar } from "@fortawesome/free-regular-svg-icons";
 

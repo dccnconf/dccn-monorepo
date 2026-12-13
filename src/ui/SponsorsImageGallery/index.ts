@@ -1,1 +1,1 @@
-export { SponsorsImageGallery } from "./SponsorsImageGallery";
+export { SponsorsImageGallery } from "./components/SponsorsImageGallery/SponsorsImageGallery";

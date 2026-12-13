@@ -1,1 +1,1 @@
-export { VideoConfLink } from "./VideoConfLink";
+export { VideoConfLink } from "./components/VideoConfLink/VideoConfLink";
