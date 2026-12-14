@@ -1,10 +1,10 @@
 import { About } from "@ui/About";
 import { CommitteeMembersList } from "@ui/CommitteeMembersList";
-import { conference } from "@shared/lib/conference";
+import { conference } from "@shared/lib/data";
 import { Fees } from "@ui/Fees";
 import { Flex } from "@shared/ui/Flex";
 import { Hero } from "@ui/Hero";
-import { home } from "@shared/lib/home";
+import { home } from "@shared/lib/data";
 import { KeynoteSpeakers } from "@ui/KeynoteSpeakers";
 import { Layout } from "@ui/Layout";
 import { Link } from "@shared/ui/Link";
@@ -79,7 +79,7 @@ const Home = ({
             <Link
               isExternal
               variant="indigo"
-              href={`/${site.year}/downloads/payment_details.pdf`}
+              href="/2026/downloads/payment_details.pdf"
               target="_blank"
             >
               Payment details
@@ -140,7 +140,7 @@ const Home = ({
               </ul>
             </div>
             <div className="self-center w-1/4 ml-4 shrink-0">
-              <img src={`/${site.year}/images/dccn-logo.png`} alt="DCCN logotype" />
+              <img src="/common/images/dccn-logo.png" alt="DCCN logotype" />
             </div>
           </Flex>
         </div>

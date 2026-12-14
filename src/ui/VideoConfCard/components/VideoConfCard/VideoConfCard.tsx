@@ -1,9 +1,9 @@
 import { clsx } from "clsx";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { Link } from "@shared/ui/Link";
-import { usePath } from "@ui/ConferenceContext";
+import { useConference } from "@ui/ConferenceContext";
 import { VideoConfLink } from "@ui/VideoConfLink";
-import type { VideoLink } from "@shared/lib/program";
+import type { VideoLink } from "@shared/lib/data";
 import { faFilePdf, faQuestionCircle } from "@fortawesome/free-regular-svg-icons";
 
 type Props = {
@@ -12,7 +12,7 @@ type Props = {
 };
 
 export const VideoConfCard = ({ links, className = "" }: Props) => {
-  const path = usePath();
+  const { year } = useConference();
   if (links.length === 0) {
     return <div className={className} />;
   }
@@ -33,7 +33,7 @@ export const VideoConfCard = ({ links, className = "" }: Props) => {
           <div className="mt-0 mb-2">
             <Link
               isExternal
-              href={path("/downloads/Guide_MTS-Link_speakers_En.pdf")}
+              href={`/${year}/downloads/Guide_MTS-Link_speakers_En.pdf`}
               target="_blank"
               className="hover:underline text-yellow-600"
             >

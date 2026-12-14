@@ -4,11 +4,10 @@ import { Flex } from "@shared/ui/Flex";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { Link } from "@shared/ui/Link";
 import { Typography } from "@shared/ui/Typography";
-import { useConference, usePath } from "@ui/ConferenceContext";
+import { useConference } from "@ui/ConferenceContext";
 
 export const Hero = () => {
   const site = useConference();
-  const path = usePath();
 
   return (
     <Flex
@@ -69,7 +68,7 @@ export const Hero = () => {
       </div>
 
       <div className="hidden lg:block self-center">
-        <img src={path("/images/dccn-logo.png")} alt="DCCN logotype" />
+        <img src="/common/images/dccn-logo.png" alt="DCCN logotype" />
       </div>
     </Flex>
   );

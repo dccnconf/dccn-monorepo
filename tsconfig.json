@@ -8,6 +8,8 @@
     "types": ["node", "react", "react-dom"],
     "paths": {
       "@ui/*": ["./src/ui/*"],
+      "@shared/utils": ["./shared/utils"],
+      "@shared/utils/*": ["./shared/utils/*"],
       "@shared/*": ["./src/shared/*"],
       "@pages/*": ["./src/pages/*"]
     },
@@ -31,6 +33,6 @@
     "noEmitOnError": true,
     "resolveJsonModule": true
   },
-  "include": ["next-env.d.ts", "src/**/*.ts", "src/**/*.tsx"],
+  "include": ["next-env.d.ts", "src/**/*.ts", "src/**/*.tsx", "shared/**/*.ts", "shared/**/*.tsx"],
   "exclude": ["node_modules", "dist", "coverage"]
 }

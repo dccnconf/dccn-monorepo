@@ -3,11 +3,11 @@ import { faEnvelope } from "@fortawesome/free-regular-svg-icons";
 import { Flex } from "@shared/ui/Flex";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { Link } from "@shared/ui/Link";
-import { menus } from "@ui/navigation";
 import type { Section } from "../Layout/Layout";
 import { Typography } from "@shared/ui/Typography";
+import { useConference } from "@ui/ConferenceContext";
+import { useMenu } from "@shared/lib/hooks";
 import { faBars, faChevronDown, faXmark } from "@fortawesome/free-solid-svg-icons";
-import { useConference, usePath } from "@ui/ConferenceContext";
 import { useEffect, useRef, useState } from "react";
 
 type Props = { active: Section };
@@ -15,7 +15,7 @@ type Props = { active: Section };
 type Menu = "conference" | "program";
 export const Navbar = ({ active }: Props) => {
   const site = useConference();
-  const path = usePath();
+  const navigation = useMenu();
   const [open, setOpen] = useState<Menu | "mobile" | null>(null);
   const container = useRef<HTMLDivElement>(null);
   const close = () => {
@@ -37,7 +37,7 @@ export const Navbar = ({ active }: Props) => {
     };
   }, [open]);
   const brand = (
-    <Link href={path()} onClick={close} className="font-bold">
+    <Link href={`/${site.year}`} onClick={close} className="font-bold">
       DCCN'{site.year}
     </Link>
   );
@@ -48,10 +48,10 @@ export const Navbar = ({ active }: Props) => {
     );
   };
   const items = (menu: Menu) => {
-    return menus(site)[menu].map((item) => (
+    return navigation[menu].map((item) => (
       <Link
         key={item.path}
-        href={path(item.path)}
+        href={item.path}
         onClick={close}
         className="-m-3 p-3 flex items-center space-x-4 rounded-lg hover:bg-gray-50 transition duration-150"
       >
@@ -89,7 +89,7 @@ export const Navbar = ({ active }: Props) => {
             {menu === "conference" && (
               <Link
                 onClick={close}
-                href={path("/support#contact")}
+                href={`/${site.year}/support#contact`}
                 className="block bg-gray-200 py-5 px-8 font-medium"
               >
                 <FontAwesomeIcon icon={faEnvelope} className="text-indigo-600 mr-3" />
@@ -122,11 +122,11 @@ export const Navbar = ({ active }: Props) => {
         </button>
         <nav className="hidden md:flex space-x-10">
           {dropdown("conference", "Conference")}
-          <Link className={style("authors")} href={path("/authors")} onClick={close}>
+          <Link className={style("authors")} href={`/${site.year}/authors`} onClick={close}>
             Authors
           </Link>
           {dropdown("program", "Program")}
-          <Link className={style("support")} href={path("/support")} onClick={close}>
+          <Link className={style("support")} href={`/${site.year}/support`} onClick={close}>
             Support
           </Link>
         </nav>
@@ -138,16 +138,16 @@ export const Navbar = ({ active }: Props) => {
             <div className="grid gap-6 pb-6">{items(active)}</div>
           )}
           <div className="border-t pt-5 grid gap-4 font-medium">
-            <Link href={path()} onClick={close}>
+            <Link href={`/${site.year}`} onClick={close}>
               Conference
             </Link>
-            <Link href={path("/authors")} onClick={close}>
+            <Link href={`/${site.year}/authors`} onClick={close}>
               Authors
             </Link>
-            <Link href={path("/program")} onClick={close}>
+            <Link href={`/${site.year}/program`} onClick={close}>
               Program
             </Link>
-            <Link href={path("/support")} onClick={close}>
+            <Link href={`/${site.year}/support`} onClick={close}>
               Contact Us
             </Link>
           </div>

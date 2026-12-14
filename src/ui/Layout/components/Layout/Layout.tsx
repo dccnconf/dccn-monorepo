@@ -1,4 +1,4 @@
-import type { Conference } from "@shared/lib/conference";
+import type { Conference } from "@shared/lib/data";
 import { ConferenceContext } from "@ui/ConferenceContext";
 import { Footer } from "../Footer/Footer";
 import { default as Head } from "next/head";
@@ -16,7 +16,7 @@ type Props = {
 
 export const Layout = ({ site, title, active, children }: Props) => {
   const name = `DCCN'${site.year}`;
-  const icons = `/${site.year}/favicon`;
+  const icons = "/common/favicon";
   const pageTitle = title ? `${title} | ${name}` : name;
   return (
     <ConferenceContext.Provider value={site}>
@@ -30,7 +30,7 @@ export const Layout = ({ site, title, active, children }: Props) => {
         <meta name="msapplication-TileColor" content="#da532c" />
         <meta name="theme-color" content="#ffffff" />
         <meta name="description" content={`${name} International Conference`} />
-        <meta property="og:image" content={`https://dccn.ru/${site.year}/images/dccn-logo.png`} />
+        <meta property="og:image" content="https://dccn.ru/common/images/dccn-logo.png" />
         <meta property="og:title" content={pageTitle} />
         <meta name="twitter:card" content="summary_large_image" />
         <title>{pageTitle}</title>

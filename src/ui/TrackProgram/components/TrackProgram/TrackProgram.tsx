@@ -2,11 +2,11 @@ import { faAngleUp } from "@fortawesome/free-solid-svg-icons";
 import { faClock } from "@fortawesome/free-regular-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { Link } from "@shared/ui/Link";
-import type { Program } from "@shared/lib/program";
-import type { Track } from "@shared/lib/conference";
+import type { Program } from "@shared/lib/data";
+import type { Track } from "@shared/lib/data";
 import { Typography } from "@shared/ui/Typography";
 import { VideoConfLink } from "@ui/VideoConfLink";
-import { date, time } from "@shared/lib/format";
+import { date, time } from "@shared/utils";
 
 type Props = {
   track: Track;

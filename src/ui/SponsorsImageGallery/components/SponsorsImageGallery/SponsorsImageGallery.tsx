@@ -1,7 +1,6 @@
-import type { Committees } from "@shared/lib/people";
+import type { Committees } from "@shared/lib/data";
 import { Flex } from "@shared/ui/Flex";
 import { Link } from "@shared/ui/Link";
-import { usePath } from "@ui/ConferenceContext";
 
 type Props = {
   organizations: Committees["sponsors"];
@@ -9,7 +8,6 @@ type Props = {
 };
 
 export const SponsorsImageGallery = ({ organizations: members, className = "" }: Props) => {
-  const path = usePath();
   const getStyle = (slug: string) => {
     if (slug === "rudn") return { minWidth: 64, width: 220 };
     if (slug === "springer") return { minWidth: 64, width: 220 };
@@ -22,7 +20,7 @@ export const SponsorsImageGallery = ({ organizations: members, className = "" }:
         {members.map((organization) => {
           const logo = (
             <img
-              src={path(organization.logotype)}
+              src={organization.logotype}
               alt={organization.shortName ?? organization.name}
               style={getStyle(organization.slug)}
             />

@@ -1,4 +1,4 @@
-import type { KeynoteSpeaker } from "@shared/lib/people";
+import type { KeynoteSpeaker } from "@shared/lib/data";
 
 type Props = { affiliations: KeynoteSpeaker["affiliations"] };
 

@@ -2,14 +2,14 @@ import { clsx } from "clsx";
 import { Link } from "@shared/ui/Link";
 import type { Props } from "../../types";
 import { Typography } from "@shared/ui/Typography";
-import { usePath } from "@ui/ConferenceContext";
+import { useConference } from "@ui/ConferenceContext";
 
 export const SpeakerName = ({ speaker, enableLink }: Props) => {
-  const path = usePath();
+  const { year } = useConference();
   const commonClassName = "font-extrabold text-lg md:text-2xl leading-tight";
   if (enableLink) {
     return (
-      <Link variant="text" href={path(`/keynotes/${speaker.slug}`)} className={commonClassName}>
+      <Link variant="text" href={`/${year}/keynotes/${speaker.slug}`} className={commonClassName}>
         {speaker.appeal} {speaker.name}
       </Link>
     );

@@ -2,14 +2,13 @@ import { Flex } from "@shared/ui/Flex";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { Link } from "@shared/ui/Link";
 import { Typography } from "@shared/ui/Typography";
+import { useConference } from "@ui/ConferenceContext";
 import { faArchive, faFilePdf, faLink } from "@fortawesome/free-solid-svg-icons";
-import { useConference, usePath } from "@ui/ConferenceContext";
 
 type Props = { className?: string };
 
 export const CFP = ({ className = "" }: Props) => {
   const site = useConference();
-  const path = usePath();
 
   return (
     <Flex direction="column" gap="8" className={className}>
@@ -24,11 +23,19 @@ export const CFP = ({ className = "" }: Props) => {
       </Typography>
 
       <Flex direction="column" align="start" gap="4" className="pl-8">
-        <Link isExternal variant="indigo" href={path(`/downloads/DCCN${site.year}_LaTeX_RU.zip`)}>
+        <Link
+          isExternal
+          variant="indigo"
+          href={`/${site.year}/downloads/DCCN${site.year}_LaTeX_RU.zip`}
+        >
           <FontAwesomeIcon icon={faArchive} size="lg" className="mr-3" />
           <span className="md:text-lg align-middle">Template in Russian</span>
         </Link>
-        <Link isExternal variant="indigo" href={path(`/downloads/DCCN${site.year}_LaTeX_ENG.zip`)}>
+        <Link
+          isExternal
+          variant="indigo"
+          href={`/${site.year}/downloads/DCCN${site.year}_LaTeX_ENG.zip`}
+        >
           <FontAwesomeIcon icon={faArchive} size="lg" className="mr-3" />
           <span className="md:text-lg align-middle">Template in English</span>
         </Link>
@@ -79,10 +86,10 @@ export const CFP = ({ className = "" }: Props) => {
         <Flex align="center" justify="around" className="px-4 flex-wrap gap-y-8">
           <img
             alt="Springer"
-            src={path("/images/springer_logo_small.jpg")}
+            src="/common/images/springer_logo_small.jpg"
             style={{ width: "200px" }}
           />
-          <img alt="CCIS" src={path("/images/ccis_logo_small.jpg")} style={{ width: "180px" }} />
+          <img alt="CCIS" src="/common/images/ccis_logo_small.jpg" style={{ width: "180px" }} />
         </Flex>
       </div>
 
@@ -108,11 +115,11 @@ export const CFP = ({ className = "" }: Props) => {
         </Typography>
 
         <Flex direction="column" align="start" gap="4" className="pl-8">
-          <Link isExternal variant="indigo" href={path("/downloads/lncs.zip")}>
+          <Link isExternal variant="indigo" href={`/${site.year}/downloads/lncs.zip`}>
             <FontAwesomeIcon icon={faArchive} size="lg" className="mr-3" />
             <span className="md:text-lg align-middle">Springer template</span>
           </Link>
-          <Link isExternal variant="indigo" href={path("/downloads/code_of_conduct.pdf")}>
+          <Link isExternal variant="indigo" href={`/${site.year}/downloads/code_of_conduct.pdf`}>
             <FontAwesomeIcon icon={faFilePdf} size="lg" className="mr-4" />
             <span className="md:text-lg align-middle">Code of Conduct</span>
           </Link>

@@ -1,11 +1,9 @@
 import { Flex } from "@shared/ui/Flex";
 import { Typography } from "@shared/ui/Typography";
-import { usePath } from "@ui/ConferenceContext";
 
 type Props = { topics: string[] };
 
 export const About = ({ topics }: Props) => {
-  const path = usePath();
   return (
     <Flex direction="column" gap="8">
       <Flex direction="column" gap="4">
@@ -42,7 +40,7 @@ export const About = ({ topics }: Props) => {
         className="sm:flex-row-reverse sm:items-start sm:gap-8"
       >
         <img
-          src={path("/images/undraw_create_f05x.svg")}
+          src="/common/images/undraw_create_f05x.svg"
           alt="Ideas image"
           className="w-4/5 sm:w-1/3 sm:shrink-0 lg:w-1/4"
         />

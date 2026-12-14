@@ -1,5 +1,1 @@
-export {
-  ConferenceContext,
-  useConference,
-  usePath,
-} from "./components/ConferenceContext/ConferenceContext";
+export { ConferenceContext, useConference } from "./components/ConferenceContext/ConferenceContext";

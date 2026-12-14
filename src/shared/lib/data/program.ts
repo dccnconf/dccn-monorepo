@@ -3,33 +3,13 @@ import { talk } from "./keynotes";
 import { z } from "zod";
 import { load, lookup } from "./conference";
 import { openingChairs, speakers } from "./people";
+import { paperSchema, plenaryScheduleSchema, scheduleSchema } from "../schema";
 
-const ref = z.object({ slug: z.string() });
-const time = z.iso.datetime({ offset: true, precision: -1 });
-const videoLink = z.object({
-  text: z.string(),
-  url: z.url(),
-  type: z.string(),
-  disabled: z.boolean().optional(),
-  track: ref.optional(),
-});
-export type VideoLink = z.infer<typeof videoLink>;
-const links = z.array(videoLink).transform((items) => items.filter((link) => !link.disabled));
-const part = z.object({
-  type: z.enum(["registration", "opening", "welcomeSpeech", "session", "break", "closing"]),
-  startTime: time,
-  endTime: time.optional(),
-  name: z.string(),
-  chairs: z.array(z.string()).default([]),
-  lectures: z.array(z.object({ speaker: ref, startTime: time, duration: z.string() })).default([]),
-});
+export type { VideoLink } from "../schema";
 export const plenaries = () => {
   const chairs = openingChairs();
   const people = speakers();
-  const schedule = load(
-    "plenary.json",
-    z.array(z.object({ date: z.iso.date(), links, parts: z.array(part) })),
-  );
+  const schedule = load("plenary.json", plenaryScheduleSchema);
   return schedule.map((day) => ({
     ...day,
     parts: day.parts.map((item) => ({
@@ -43,63 +23,18 @@ export const plenaries = () => {
   }));
 };
 export type Plenary = ReturnType<typeof plenaries>[number];
-const interval = z.object({
-  startTime: time,
-  endTime: time,
-  type: z.string(),
-  label: z.string().optional(),
-  sessions: z.array(ref).default([]),
-});
-const day = z.object({
-  date: z.iso.date(),
-  description: z.string().optional(),
-  plenary: z.boolean().optional(),
-  closing: z.boolean().optional(),
-  tableTitle: z.string().optional(),
-  online: z.object({ links }).optional(),
-  intervals: z.array(interval),
-});
-const lecture = z.object({
-  paperId: z.number(),
-  startTime: time,
-  duration: z
-    .string()
-    .regex(/^\d+m$/)
-    .optional(),
-});
-const session = ref.extend({
-  name: z.string().optional(),
-  label: z.string().optional(),
-  track: ref.optional(),
-  chairs: z.array(ref).default([]),
-  lectures: z.array(lecture).default([]),
-});
-const schedule = z.object({
-  common: z.object({ lecture: z.object({ duration: z.object({ minutes: z.number() }) }) }),
-  chairs: z.array(ref.extend({ name: z.string(), appeal: z.string() })),
-  days: z.array(day),
-  sessions: z.array(session),
-});
-const paper = z.object({
-  id: z.number(),
-  slug: z.string().optional(),
-  title: z.string(),
-  authors: z.array(z.string()),
-  abstract: z.string().optional(),
-  type: z.string().optional(),
-});
 const papers = () => {
-  const cached = load("papers_cached.json", z.array(paper));
-  const changes = load("papers_update.json", z.array(paper.partial().required({ id: true })));
+  const cached = load("papers_cached.json", z.array(paperSchema));
+  const changes = load("papers_update.json", z.array(paperSchema.partial().required({ id: true })));
   return new Map(
     cached.map((entry) => [
       entry.id,
-      paper.parse({ ...entry, ...changes.find((change) => change.id === entry.id) }),
+      paperSchema.parse({ ...entry, ...changes.find((change) => change.id === entry.id) }),
     ]),
   );
 };
 const readSchedule = () => {
-  return load("program.json", schedule);
+  return load("program.json", scheduleSchema);
 };
 export const paperIds = () => {
   return readSchedule().sessions.flatMap((item) =>

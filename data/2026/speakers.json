@@ -13,7 +13,7 @@
         "position": "Assistant Professor"
       }
     ],
-    "avatar": "/images/avatars/al-bahri.jpeg"
+    "avatar": "/common/images/avatars/al-bahri.jpeg"
   },
   {
     "slug": "sayed",
@@ -29,7 +29,7 @@
         "position": "Professor"
       }
     ],
-    "avatar": "/images/avatars/sayed.jpg"
+    "avatar": "/common/images/avatars/sayed.jpg"
   },
   {
     "slug": "hammoudeh",
@@ -45,14 +45,14 @@
         "position": "Saudi Aramco Cybersecurity Chair Professor"
       }
     ],
-    "avatar": "/images/avatars/hammoudeh.jpeg"
+    "avatar": "/common/images/avatars/hammoudeh.jpeg"
   },
   {
     "slug": "dharmaraja",
     "name": "Dharmaraja Selvamuthu",
     "appeal": "Prof.",
     "country": "India",
-    "avatar": "/images/avatars/dharmaraja.png",
+    "avatar": "/common/images/avatars/dharmaraja.png",
     "affiliations": [
       {
         "name": "Indian Institute of Technology",
@@ -68,7 +68,7 @@
     "name": "Dush Nalin Jayakody",
     "appeal": "Prof.",
     "country": "Portugal",
-    "avatar": "/images/avatars/jayakody.jpg",
+    "avatar": "/common/images/avatars/jayakody.jpg",
     "affiliations": [
       {
         "name": "Lusófona University, Portugal",

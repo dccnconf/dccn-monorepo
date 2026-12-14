@@ -6,7 +6,7 @@
     "name": "V.A. Trapeznikov Institute of Control Sciences of RAS",
     "country": "Russia",
     "city": "Moscow",
-    "logotype": "/images/logotypes/ipu.svg",
+    "logotype": "/common/images/logotypes/ipu.svg",
     "url": "https://www.ipu.ru/en",
     "member": {
       "order": 1
@@ -19,7 +19,7 @@
     "name": "V.A. R&D CJSC INSET",
     "country": "Russia",
     "city": "Moscow",
-    "logotype": "/images/logotypes/incet.png",
+    "logotype": "/common/images/logotypes/incet.png",
     "member": {
       "order": 5
     }
@@ -31,7 +31,7 @@
     "name": "RUDN University",
     "country": "Russia",
     "city": "Moscow",
-    "logotype": "/images/logotypes/rudn.svg",
+    "logotype": "/common/images/logotypes/rudn.svg",
     "url": "http://eng.rudn.ru/",
     "member": {
       "order": 2,
@@ -45,7 +45,7 @@
     "name": "Tomsk State University",
     "country": "Russia",
     "city": "Tomsk",
-    "logotype": "/images/logotypes/tsu.svg",
+    "logotype": "/common/images/logotypes/tsu.svg",
     "url": "http://en.tsu.ru/",
     "member": {
       "order": 4,
@@ -59,7 +59,7 @@
     "name": "Institute of Information and Communication Technologies of BAS",
     "country": "Bulgaria",
     "city": "Sofia",
-    "logotype": "/images/logotypes/iict.svg",
+    "logotype": "/common/images/logotypes/iict.svg",
     "url": "http://www.iict.bas.bg/EN/contacts.html",
     "member": {
       "order": 6,
@@ -72,7 +72,7 @@
     "shortName": "5-100",
     "name": "Project 5-100: Russian Academic Excellence Project",
     "country": "Russia",
-    "logotype": "/images/logotypes/5100.png",
+    "logotype": "/common/images/logotypes/5100.png",
     "url": "https://5top100.ru/en/"
   },
   {
@@ -81,7 +81,7 @@
     "shortName": "Springer",
     "name": "Springer",
     "country": "Switzerland",
-    "logotype": "/images/logotypes/springer.png",
+    "logotype": "/common/images/logotypes/springer.png",
     "url": "https://www.springer.com/gp",
     "member": {
       "order": 7,

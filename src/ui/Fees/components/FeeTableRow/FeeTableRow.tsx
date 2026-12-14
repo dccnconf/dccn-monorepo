@@ -1,4 +1,4 @@
-import type { Fee } from "@shared/lib/home";
+import type { Fee } from "@shared/lib/data";
 import { FeeTableCell } from "../FeeTableCell/FeeTableCell";
 import { getFeeRow } from "../../getFeeRow";
 

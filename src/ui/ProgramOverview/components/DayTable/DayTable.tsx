@@ -5,9 +5,9 @@ import { Flex } from "@shared/ui/Flex";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { Link } from "@shared/ui/Link";
 import { SingleSessionCell } from "../SingleSessionCell/SingleSessionCell";
-import type { Track } from "@shared/lib/conference";
-import { colors, time } from "@shared/lib/format";
-import type { Day, Interval } from "@shared/lib/program";
+import type { Track } from "@shared/lib/data";
+import { colors, time } from "@shared/utils";
+import type { Day, Interval } from "@shared/lib/data";
 
 type Props = { day: Day; tracks: Track[] };
 

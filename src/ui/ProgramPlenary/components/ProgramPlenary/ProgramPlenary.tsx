@@ -5,17 +5,17 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { Fragment } from "react";
 import { Item } from "../Item/Item";
 import { Link } from "@shared/ui/Link";
-import type { Plenary } from "@shared/lib/program";
+import type { Plenary } from "@shared/lib/data";
 import { SpeakerSmallCard } from "@ui/KeynoteSpeakers";
 import { Typography } from "@shared/ui/Typography";
-import { usePath } from "@ui/ConferenceContext";
+import { useConference } from "@ui/ConferenceContext";
 import { VideoConfCard } from "@ui/VideoConfCard";
-import { date, time } from "@shared/lib/format";
+import { date, time } from "@shared/utils";
 
 type Props = { schedule: Plenary };
 
 export const ProgramPlenary = ({ schedule }: Props) => {
-  const path = usePath();
+  const { year } = useConference();
   return (
     <>
       <VideoConfCard links={schedule.links} className="mt-8" />
@@ -48,7 +48,7 @@ export const ProgramPlenary = ({ schedule }: Props) => {
                   </Typography>
                   <Link
                     variant="text"
-                    href={path(`/keynotes/${speaker.slug}`)}
+                    href={`/${year}/keynotes/${speaker.slug}`}
                     className="text-xl font-medium leading-7"
                   >
                     {title}

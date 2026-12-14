@@ -1,13 +1,13 @@
 import type { Components } from "react-markdown";
-import { conference } from "@shared/lib/conference";
+import { conference } from "@shared/lib/data";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import type { GetStaticPropsContext } from "next";
 import { KeynoteSpeakerCard } from "@ui/KeynoteSpeakers";
 import { Layout } from "@ui/Layout";
 import { Link } from "@shared/ui/Link";
-import { keynote as loadKeynote } from "@shared/lib/keynotes";
+import { keynote as loadKeynote } from "@shared/lib/data";
 import { default as Markdown } from "react-markdown";
-import { speakers } from "@shared/lib/people";
+import { speakers } from "@shared/lib/data";
 import { SpeakerSmallCard } from "@ui/KeynoteSpeakers";
 import { Typography } from "@shared/ui/Typography";
 import { faFilePdf, faStar } from "@fortawesome/free-regular-svg-icons";
@@ -64,16 +64,7 @@ const KeynotePage = ({ site, keynote }: Props) => {
             <Markdown components={markdownComponents}>{keynote.abstract}</Markdown>
           </div>
           {keynote.speaker.presentation ? (
-            <Link
-              variant="text"
-              isExternal
-              href={
-                keynote.speaker.presentation.startsWith("/")
-                  ? `/${site.year}${keynote.speaker.presentation}`
-                  : keynote.speaker.presentation
-              }
-              target="_blank"
-            >
+            <Link variant="text" isExternal href={keynote.speaker.presentation} target="_blank">
               <FontAwesomeIcon icon={faFilePdf} size="lg" className="mr-2 text-purple-500" />
               Presentation
             </Link>

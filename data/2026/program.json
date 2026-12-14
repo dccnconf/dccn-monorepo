@@ -436,7 +436,7 @@
           "slug": "ipu"
         }
       ],
-      "avatar": "/images/avatars/vishnevsky.jpg"
+      "avatar": "/common/images/avatars/vishnevsky.jpg"
     },
     {
       "name": "Konstantin E. Samouylov",
@@ -447,7 +447,7 @@
           "slug": "rudn"
         }
       ],
-      "avatar": "/images/avatars/samouylov.jpg"
+      "avatar": "/common/images/avatars/samouylov.jpg"
     },
     {
       "name": "Yu. Gaidamaka",

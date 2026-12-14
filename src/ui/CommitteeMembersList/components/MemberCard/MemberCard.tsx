@@ -1,7 +1,6 @@
-import type { Committees } from "@shared/lib/people";
+import type { Committees } from "@shared/lib/data";
 import { Flex } from "@shared/ui/Flex";
 import { Typography } from "@shared/ui/Typography";
-import { usePath } from "@ui/ConferenceContext";
 
 type Props = {
   member: Committees["members"][number];
@@ -9,12 +8,11 @@ type Props = {
 };
 
 export const MemberCard = ({ member, className = "" }: Props) => {
-  const path = usePath();
   return (
     <div className={className}>
       <Flex align="center">
         <img
-          src={path(member.avatar)}
+          src={member.avatar}
           alt={`${member.name} avatar`}
           className="w-20 flex-shrink-0 h-20 rounded-full object-cover mr-4"
         />

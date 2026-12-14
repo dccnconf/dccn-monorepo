@@ -1,20 +1,19 @@
 import { clsx } from "clsx";
-import type { Day } from "@shared/lib/program";
+import type { Day } from "@shared/lib/data";
 import { DayTable } from "../DayTable/DayTable";
 import { faFilePdf } from "@fortawesome/free-regular-svg-icons";
 import { faStar } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { Link } from "@shared/ui/Link";
 import { Typography } from "@shared/ui/Typography";
+import { useConference } from "@ui/ConferenceContext";
 import { VideoConfCard } from "@ui/VideoConfCard";
-import { colors, date, trackIcons } from "@shared/lib/format";
-import { useConference, usePath } from "@ui/ConferenceContext";
+import { colors, date, trackIcons } from "@shared/utils";
 
 type Props = { days: Day[] };
 
 export const ProgramOverview = ({ days }: Props) => {
   const { year, tracks, programUpdated } = useConference();
-  const path = usePath();
   return (
     <div className="mt-8">
       <div className="border-b-2 pb-8">
@@ -27,7 +26,7 @@ export const ProgramOverview = ({ days }: Props) => {
               <Link
                 variant="text"
                 isExternal
-                href={path(`/downloads/DCCN${year}_${file}.pdf`)}
+                href={`/${year}/downloads/DCCN${year}_${file}.pdf`}
                 target="_blank"
                 className="break-words"
               >

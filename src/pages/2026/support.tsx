@@ -1,4 +1,4 @@
-import { conference } from "@shared/lib/conference";
+import { conference } from "@shared/lib/data";
 import { EmptyPagePlaceholder } from "@ui/EmptyPagePlaceholder";
 import { Layout } from "@ui/Layout";
 import { Link } from "@shared/ui/Link";

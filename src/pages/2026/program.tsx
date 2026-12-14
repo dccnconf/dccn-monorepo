@@ -1,12 +1,12 @@
 import { clsx } from "clsx";
-import { conference } from "@shared/lib/conference";
+import { conference } from "@shared/lib/data";
 import { Layout } from "@ui/Layout";
 import { ProgramOverview } from "@ui/ProgramOverview";
 import { ProgramPlenary } from "@ui/ProgramPlenary";
 import { TrackProgram } from "@ui/TrackProgram";
 import { Typography } from "@shared/ui/Typography";
-import { colors, date } from "@shared/lib/format";
-import { plenaries, program } from "@shared/lib/program";
+import { colors, date } from "@shared/utils";
+import { plenaries, program } from "@shared/lib/data";
 
 type Props = ReturnType<typeof getStaticProps>["props"];
 

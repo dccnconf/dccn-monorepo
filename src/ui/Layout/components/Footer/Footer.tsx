@@ -1,29 +1,27 @@
 import { Flex } from "@shared/ui/Flex";
 import { Link } from "@shared/ui/Link";
-import { menus } from "@ui/navigation";
-import { useConference, usePath } from "@ui/ConferenceContext";
+import { useConference } from "@ui/ConferenceContext";
+import { useMenu } from "@shared/lib/hooks";
 
 export const Footer = () => {
   const site = useConference();
 
-  const path = usePath();
-
-  const { conference, program } = menus(site);
+  const { conference, program } = useMenu();
 
   const groups = [
-    { label: "Conference", href: "", items: conference },
-    { label: "Authors", href: "/authors", items: [] },
-    { label: "Program", href: "/program", items: program },
-    { label: "Support", href: "/support", items: [] },
+    { label: "Conference", href: `/${site.year}`, items: conference },
+    { label: "Authors", href: `/${site.year}/authors`, items: [] },
+    { label: "Program", href: `/${site.year}/program`, items: program },
+    { label: "Support", href: `/${site.year}/support`, items: [] },
   ];
 
   return (
     <div className="pt-12 pb-8 container px-8 mx-auto xl:w-3/4">
       <Flex direction="column" align="start" className="md:flex-row">
         <div className="sm:w-1/2 order-2 md:order-1 mt-8 sm:mt-0 text-gray-500">
-          <Link href={path()} className="hover:underline leading-7 font-medium lg:text-xl">
+          <Link href={`/${site.year}`} className="hover:underline leading-7 font-medium lg:text-xl">
             <img
-              src={path("/images/dccn-logo.png")}
+              src="/common/images/dccn-logo.png"
               alt="DCCN logo"
               className="w-12 h-12 mr-3 lg:w-16 lg:h-16 mb-2"
             />
@@ -35,7 +33,7 @@ export const Footer = () => {
           {groups.map((group) => (
             <div key={group.href}>
               <Link
-                href={path(group.href)}
+                href={group.href}
                 className="font-medium uppercase tracking-wide text-gray-500 hover:underline"
               >
                 {group.label}
@@ -44,7 +42,7 @@ export const Footer = () => {
                 {group.items.map((item) => (
                   <li key={item.path} className="my-3">
                     <Link
-                      href={path(item.path)}
+                      href={item.path}
                       className="tracking-wide hover:underline hover:text-blue-600"
                     >
                       {item.label}

@@ -1,5 +1,5 @@
 import { clsx } from "clsx";
-import type { Committees } from "@shared/lib/people";
+import type { Committees } from "@shared/lib/data";
 import { Flex } from "@shared/ui/Flex";
 import { MemberCard } from "../MemberCard/MemberCard";
 

@@ -1,5 +1,5 @@
 import { clsx } from "clsx";
-import type { Fee } from "@shared/lib/home";
+import type { Fee } from "@shared/lib/data";
 import { FEE_TABLE_COLUMNS } from "../../const";
 import { FeeTableColumnHeader } from "../FeeTableColumnHeader/FeeTableColumnHeader";
 import { FeeTableRow } from "../FeeTableRow/FeeTableRow";

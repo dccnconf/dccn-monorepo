@@ -1,5 +1,5 @@
 import { CFP } from "@ui/CFP";
-import { conference } from "@shared/lib/conference";
+import { conference } from "@shared/lib/data";
 import { Layout } from "@ui/Layout";
 import { Typography } from "@shared/ui/Typography";
 

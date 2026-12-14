@@ -1,4 +1,4 @@
-import type { Track } from "./conference";
+import type { Track } from "@shared/lib/data";
 import { faDesktop, faNetworkWired, faWaveSquare } from "@fortawesome/free-solid-svg-icons";
 
 const clock = new Intl.DateTimeFormat("en-GB", {

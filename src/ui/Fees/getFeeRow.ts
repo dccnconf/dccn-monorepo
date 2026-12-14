@@ -1,4 +1,4 @@
-import type { Fee } from "@shared/lib/home";
+import type { Fee } from "@shared/lib/data";
 
 type Price = Fee["prices"][number];
 

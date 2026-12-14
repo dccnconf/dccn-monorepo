@@ -1,7 +1,7 @@
 import { clsx } from "clsx";
 import { Flex } from "@shared/ui/Flex";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import type { Interval } from "@shared/lib/program";
+import type { Interval } from "@shared/lib/data";
 import { Link } from "@shared/ui/Link";
 import { faChalkboardTeacher, faCoffee, faStar, faUsers } from "@fortawesome/free-solid-svg-icons";
 

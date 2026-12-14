@@ -1,9 +1,9 @@
 import { clsx } from "clsx";
-import { date } from "@shared/lib/format";
+import { date } from "@shared/utils";
 import { faCheck } from "@fortawesome/free-solid-svg-icons";
 import { Flex } from "@shared/ui/Flex";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import type { Home } from "@shared/lib/home";
+import type { Home } from "@shared/lib/data";
 import { Typography } from "@shared/ui/Typography";
 
 type Props = Pick<Home, "deadlines" | "today">;

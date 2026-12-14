@@ -1,7 +1,7 @@
 import { faVideo } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { Link } from "@shared/ui/Link";
-import type { VideoLink } from "@shared/lib/program";
+import type { VideoLink } from "@shared/lib/data";
 import { faWindows, faYoutube } from "@fortawesome/free-brands-svg-icons";
 
 type Props = {

@@ -1,14 +1,14 @@
 import { Link } from "@shared/ui/Link";
 import { Typography } from "@shared/ui/Typography";
-import { useConference, usePath } from "@ui/ConferenceContext";
+import { useConference } from "@ui/ConferenceContext";
 
 export const Venue = () => {
   const { venue } = useConference();
-  const path = usePath();
+
   return (
     <div className="block">
       <img
-        src={path("/images/undraw_navigation.svg")}
+        src="/common/images/undraw_navigation.svg"
         alt="Image navigation"
         className="w-4/5 mx-auto sm:w-2/5 sm:float-right pt-3"
       />

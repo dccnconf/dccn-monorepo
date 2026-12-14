@@ -8,7 +8,7 @@
         "slug": "ipu"
       }
     ],
-    "avatar": "/images/avatars/vishnevsky.jpg"
+    "avatar": "/common/images/avatars/vishnevsky.jpg"
   },
   {
     "id": 2,
@@ -19,7 +19,7 @@
         "slug": "iitd"
       }
     ],
-    "avatar": "/images/avatars/dharmaraja.png"
+    "avatar": "/common/images/avatars/dharmaraja.png"
   },
   {
     "id": 3,
@@ -31,7 +31,7 @@
         "slug": "ipu"
       }
     ],
-    "avatar": "/images/avatars/dan.jpeg"
+    "avatar": "/common/images/avatars/dan.jpeg"
   },
   {
     "id": 4,
@@ -43,6 +43,6 @@
         "slug": "rudn"
       }
     ],
-    "avatar": "/images/avatars/samouylov.jpg"
+    "avatar": "/common/images/avatars/samouylov.jpg"
   }
 ]
