@@ -1,20 +1,21 @@
-export { conference, load, lookup, readData, type Conference, type Track } from "./conference";
-export { home, type Fee, type Home } from "./home";
-export { keynote, talk } from "./keynotes";
+export { getConference, getYears, getYearsWithPage, type Conference } from "./site";
+export type { Track } from "../schema";
+export { getHome, type Fee, type Home } from "./home";
+export { getKeynote, getTalk } from "./keynotes";
 export {
-  committees,
-  openingChairs,
-  speakers,
+  getCommittees,
+  getOpeningChairs,
+  getSpeakers,
   type Committees,
   type KeynoteSpeaker,
   type OpeningChair,
   type Speaker,
 } from "./people";
 export {
-  paperDetail,
-  paperIds,
-  plenaries,
-  program,
+  getPaperDetail,
+  getPaperIds,
+  getPlenaries,
+  getProgram,
   type Day,
   type Interval,
   type Plenary,

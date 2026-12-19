@@ -1,27 +1,33 @@
-import { conference } from "@shared/lib/data";
 import { faClock } from "@fortawesome/free-regular-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { getConference } from "@shared/lib/data";
 import type { GetStaticPropsContext } from "next";
+import { getYearsWithPage } from "@shared/lib/data";
 import { Layout } from "@ui/Layout";
 import { Link } from "@shared/ui/Link";
 import { Typography } from "@shared/ui/Typography";
 import { date, time } from "@shared/utils";
-import { paperDetail, paperIds } from "@shared/lib/data";
+import { getPaperDetail, getPaperIds } from "@shared/lib/data";
 
 type Props = ReturnType<typeof getStaticProps>["props"];
 
 export const getStaticPaths = () => {
   return {
-    paths: paperIds().map((id) => ({ params: { id } })),
+    paths: getYearsWithPage("papers").flatMap((year) =>
+      getPaperIds(year).map((id) => ({ params: { year, id } })),
+    ),
     fallback: false,
   };
 };
 export const getStaticProps = (context: GetStaticPropsContext) => {
-  const site = conference();
-  return { props: { site, ...paperDetail(site, Number(context.params?.["id"])) } };
+  const year = context.params?.["year"];
+  const id = context.params?.["id"];
+  if (typeof year !== "string" || typeof id !== "string") throw new Error("Missing params");
+  const site = getConference(year);
+  return { props: { site, ...getPaperDetail(site, Number(id)) } };
 };
 const PaperPage = ({ site, paper, session, track, start, duration }: Props) => {
-  const program = "/2026/program";
+  const program = `/${site.year}/program`;
   return (
     <Layout active="program" site={site} title={`Paper #${String(paper.id)}`}>
       <article className="container mx-auto md:w-2/3 py-12 px-4 break-words">
@@ -57,7 +63,7 @@ const PaperPage = ({ site, paper, session, track, start, duration }: Props) => {
         <div className="mt-8 mb-12 text-xl leading-tight text-gray-700 markdown-box">
           {paper.abstract}
           {paper.type === "plenary" && paper.slug && (
-            <Link variant="text" href={`/2026/keynotes/${paper.slug}`}>
+            <Link variant="text" href={`/${site.year}/keynotes/${paper.slug}`}>
               Keynote abstract
             </Link>
           )}

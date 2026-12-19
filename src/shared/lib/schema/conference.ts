@@ -19,8 +19,18 @@ export const conferenceSchema = z.object({
   overleaf: z.object({ ru: z.url(), en: z.url() }),
   sponsorNote: z.string(),
   previousEvents: z.array(z.object({ year: z.string(), edition: z.string(), url: z.url() })),
+  pages: z.array(z.string()),
 });
 export type ConferenceSettings = z.infer<typeof conferenceSchema>;
+
+export const yearSchema = z.string().regex(/^\d{4}$/);
+export type Year = z.infer<typeof yearSchema>;
+
+export const siteEntrySchema = conferenceSchema.extend({ year: yearSchema });
+export type SiteEntry = z.infer<typeof siteEntrySchema>;
+
+export const siteSchema = z.array(siteEntrySchema);
+export type Site = z.infer<typeof siteSchema>;
 
 export const trackSchema = z.object({
   slug: z.string(),

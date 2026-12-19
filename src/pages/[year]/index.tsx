@@ -1,10 +1,12 @@
 import { About } from "@ui/About";
 import { CommitteeMembersList } from "@ui/CommitteeMembersList";
-import { conference } from "@shared/lib/data";
 import { Fees } from "@ui/Fees";
 import { Flex } from "@shared/ui/Flex";
+import { getConference } from "@shared/lib/data";
+import { getHome } from "@shared/lib/data";
+import type { GetStaticPropsContext } from "next";
+import { getYearsWithPage } from "@shared/lib/data";
 import { Hero } from "@ui/Hero";
-import { home } from "@shared/lib/data";
 import { KeynoteSpeakers } from "@ui/KeynoteSpeakers";
 import { Layout } from "@ui/Layout";
 import { Link } from "@shared/ui/Link";
@@ -16,9 +18,19 @@ import { Venue } from "@ui/Venue";
 
 type Props = ReturnType<typeof getStaticProps>["props"];
 
-export const getStaticProps = () => {
-  return { props: { site: conference(), ...home() } };
+export const getStaticPaths = () => {
+  return {
+    paths: getYearsWithPage("index").map((year) => ({ params: { year } })),
+    fallback: false,
+  };
 };
+
+export const getStaticProps = (context: GetStaticPropsContext) => {
+  const year = context.params?.["year"];
+  if (typeof year !== "string") throw new Error("Missing year");
+  return { props: { site: getConference(year), ...getHome(year) } };
+};
+
 const Home = ({
   site,
   topics,
@@ -79,7 +91,7 @@ const Home = ({
             <Link
               isExternal
               variant="indigo"
-              href="/2026/downloads/payment_details.pdf"
+              href={`/${site.year}/downloads/payment_details.pdf`}
               target="_blank"
             >
               Payment details

@@ -2,11 +2,17 @@ export { committeeSchema, type Committee } from "./committee";
 export { refSchema, timeSchema, type Ref, type Time } from "./common";
 export {
   conferenceSchema,
+  siteEntrySchema,
+  siteSchema,
   topicsSchema,
   trackSchema,
+  yearSchema,
   type ConferenceSettings,
+  type Site,
+  type SiteEntry,
   type Topics,
   type Track,
+  type Year,
 } from "./conference";
 export { deadlineSchema, localDateSchema, type Deadline, type LocalDate } from "./deadlines";
 export { feeSchema, priceSchema, type Fee, type Price } from "./fees";

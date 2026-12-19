@@ -1,13 +1,23 @@
-import { conference } from "@shared/lib/data";
 import { EmptyPagePlaceholder } from "@ui/EmptyPagePlaceholder";
+import { getConference } from "@shared/lib/data";
+import type { GetStaticPropsContext } from "next";
+import { getYearsWithPage } from "@shared/lib/data";
 import { Layout } from "@ui/Layout";
 import { Link } from "@shared/ui/Link";
 import { Typography } from "@shared/ui/Typography";
 
 type Props = ReturnType<typeof getStaticProps>["props"];
 
-export const getStaticProps = () => {
-  return { props: { site: conference() } };
+export const getStaticPaths = () => {
+  return {
+    paths: getYearsWithPage("support").map((year) => ({ params: { year } })),
+    fallback: false,
+  };
+};
+export const getStaticProps = (context: GetStaticPropsContext) => {
+  const year = context.params?.["year"];
+  if (typeof year !== "string") throw new Error("Missing year");
+  return { props: { site: getConference(year) } };
 };
 const SupportPage = ({ site }: Props) => {
   return (

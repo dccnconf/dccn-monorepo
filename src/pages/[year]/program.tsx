@@ -1,19 +1,31 @@
 import { clsx } from "clsx";
-import { conference } from "@shared/lib/data";
+import { getConference } from "@shared/lib/data";
+import type { GetStaticPropsContext } from "next";
+import { getYearsWithPage } from "@shared/lib/data";
 import { Layout } from "@ui/Layout";
 import { ProgramOverview } from "@ui/ProgramOverview";
 import { ProgramPlenary } from "@ui/ProgramPlenary";
 import { TrackProgram } from "@ui/TrackProgram";
 import { Typography } from "@shared/ui/Typography";
 import { colors, date } from "@shared/utils";
-import { plenaries, program } from "@shared/lib/data";
+import { getPlenaries, getProgram } from "@shared/lib/data";
 
 type Props = ReturnType<typeof getStaticProps>["props"];
 
-export const getStaticProps = () => {
-  const site = conference();
-  return { props: { site, program: program(site), plenaries: plenaries() } };
+export const getStaticPaths = () => {
+  return {
+    paths: getYearsWithPage("program").map((year) => ({ params: { year } })),
+    fallback: false,
+  };
 };
+
+export const getStaticProps = (context: GetStaticPropsContext) => {
+  const year = context.params?.["year"];
+  if (typeof year !== "string") throw new Error("Missing year");
+  const site = getConference(year);
+  return { props: { site, program: getProgram(site), plenaries: getPlenaries(year) } };
+};
+
 const ProgramPage = ({ site, program, plenaries }: Props) => {
   return (
     <Layout site={site} title="Schedule" active="program">

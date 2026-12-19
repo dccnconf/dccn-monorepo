@@ -1,13 +1,14 @@
 import type { Components } from "react-markdown";
-import { conference } from "@shared/lib/data";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { getConference } from "@shared/lib/data";
+import { getSpeakers } from "@shared/lib/data";
 import type { GetStaticPropsContext } from "next";
+import { getYearsWithPage } from "@shared/lib/data";
 import { KeynoteSpeakerCard } from "@ui/KeynoteSpeakers";
 import { Layout } from "@ui/Layout";
 import { Link } from "@shared/ui/Link";
-import { keynote as loadKeynote } from "@shared/lib/data";
+import { getKeynote as loadKeynote } from "@shared/lib/data";
 import { default as Markdown } from "react-markdown";
-import { speakers } from "@shared/lib/data";
 import { SpeakerSmallCard } from "@ui/KeynoteSpeakers";
 import { Typography } from "@shared/ui/Typography";
 import { faFilePdf, faStar } from "@fortawesome/free-regular-svg-icons";
@@ -27,16 +28,19 @@ const markdownComponents: Components = {
 
 export const getStaticPaths = () => {
   return {
-    paths: speakers()
-      .filter((s) => !s.tba)
-      .map(({ slug }) => ({ params: { slug } })),
+    paths: getYearsWithPage("keynotes").flatMap((year) =>
+      getSpeakers(year)
+        .filter((speaker) => !speaker.tba)
+        .map((speaker) => ({ params: { year, slug: speaker.slug } })),
+    ),
     fallback: false,
   };
 };
 export const getStaticProps = (context: GetStaticPropsContext) => {
+  const year = context.params?.["year"];
   const slug = context.params?.["slug"];
-  if (typeof slug !== "string") throw new Error("Missing speaker");
-  return { props: { site: conference(), keynote: loadKeynote(slug) } };
+  if (typeof year !== "string" || typeof slug !== "string") throw new Error("Missing params");
+  return { props: { site: getConference(year), keynote: loadKeynote(year, slug) } };
 };
 const KeynotePage = ({ site, keynote }: Props) => {
   return (
