@@ -3,4 +3,5 @@ export default {
     defaultLocale: "en",
     locales: ["en", "ru"],
   },
+  localePath: "./src/shared/config/i18next/locales",
 };

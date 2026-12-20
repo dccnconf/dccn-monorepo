@@ -3,7 +3,7 @@ import { getConference } from "@shared/lib/data";
 import type { GetStaticPropsContext } from "next";
 import { getYearsWithPage } from "@shared/lib/data";
 import { Layout } from "@ui/Layout";
-import nextI18NextConfig from "../../../next-i18next.config.mjs";
+import nextI18NextConfig from "@shared/config/next-i18next.config.mjs";
 import { serverSideTranslations } from "next-i18next/pages/serverSideTranslations";
 import { Typography } from "@shared/ui/Typography";
 import { useTranslation } from "next-i18next/pages";

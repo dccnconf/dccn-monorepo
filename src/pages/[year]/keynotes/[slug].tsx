@@ -9,7 +9,7 @@ import { Layout } from "@ui/Layout";
 import { Link } from "@shared/ui/Link";
 import { getKeynote as loadKeynote } from "@shared/lib/data";
 import { default as Markdown } from "react-markdown";
-import nextI18NextConfig from "../../../../next-i18next.config.mjs";
+import nextI18NextConfig from "@shared/config/next-i18next.config.mjs";
 import { serverSideTranslations } from "next-i18next/pages/serverSideTranslations";
 import { SpeakerSmallCard } from "@ui/KeynoteSpeakers";
 import { Typography } from "@shared/ui/Typography";

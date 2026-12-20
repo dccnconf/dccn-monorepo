@@ -1,4 +1,4 @@
-import nextI18NextConfig from "./next-i18next.config.mjs";
+import nextI18NextConfig from "./src/shared/config/next-i18next.config.mjs";
 import { readFileSync } from "node:fs";
 
 const sites = JSON.parse(readFileSync(new URL("./data/site.json", import.meta.url), "utf8"));

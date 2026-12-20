@@ -1,7 +1,7 @@
 import type { AppProps } from "next/app";
 import { appWithTranslation } from "next-i18next/pages";
 import { config } from "@fortawesome/fontawesome-svg-core";
-import nextI18NextConfig from "../../next-i18next.config.mjs";
+import nextI18NextConfig from "@shared/config/next-i18next.config.mjs";
 
 import "@fortawesome/fontawesome-svg-core/styles.css";
 import "../shared/styles/tailwind.css";

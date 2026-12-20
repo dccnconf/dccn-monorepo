@@ -10,7 +10,7 @@ import { Hero } from "@ui/Hero";
 import { KeynoteSpeakers } from "@ui/KeynoteSpeakers";
 import { Layout } from "@ui/Layout";
 import { Link } from "@shared/ui/Link";
-import nextI18NextConfig from "../../../next-i18next.config.mjs";
+import nextI18NextConfig from "@shared/config/next-i18next.config.mjs";
 import { serverSideTranslations } from "next-i18next/pages/serverSideTranslations";
 import { SponsorsImageGallery } from "@ui/SponsorsImageGallery";
 import { Timeline } from "@ui/Timeline";
