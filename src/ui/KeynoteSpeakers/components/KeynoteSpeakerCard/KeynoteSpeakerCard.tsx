@@ -4,18 +4,21 @@ import { SpeakerAffiliations } from "../SpeakerAffiliations/SpeakerAffiliations"
 import { SpeakerImage } from "../SpeakerImage/SpeakerImage";
 import { SpeakerName } from "../SpeakerName/SpeakerName";
 
-export const KeynoteSpeakerCard = ({ speaker, enableLink = true }: Props) => (
-  <Flex
-    direction="column"
-    key={speaker.slug}
-    className="sm:flex-row gap-y-4 pr-4 [overflow-wrap:anywhere]"
-  >
-    <SpeakerImage speaker={speaker} enableLink={enableLink} />
+export const KeynoteSpeakerCard = (props: Props) => {
+  const { speaker, enableLink = true } = props;
 
-    <div>
-      <SpeakerName speaker={speaker} enableLink={enableLink} />
-      <div className="text-black font-bold mt-1">{speaker.country}</div>
-      <SpeakerAffiliations affiliations={speaker.affiliations} />
-    </div>
-  </Flex>
-);
+  return (
+    <Flex
+      direction="column"
+      key={speaker.slug}
+      className="sm:flex-row gap-y-4 pr-4 [overflow-wrap:anywhere]"
+    >
+      <SpeakerImage speaker={speaker} enableLink={enableLink} />
+      <div>
+        <SpeakerName speaker={speaker} enableLink={enableLink} />
+        <div className="text-black font-bold mt-1">{speaker.country}</div>
+        <SpeakerAffiliations affiliations={speaker.affiliations} />
+      </div>
+    </Flex>
+  );
+};

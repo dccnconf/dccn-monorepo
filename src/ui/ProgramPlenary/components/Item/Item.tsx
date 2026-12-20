@@ -24,7 +24,8 @@ const icons = {
   registration: faAddressCard,
 };
 
-export const Item = ({ type, children }: Props) => {
+export const Item = (props: Props) => {
+  const { type, children } = props;
   const color =
     type === "lecture"
       ? "bg-indigo-300"
@@ -33,6 +34,7 @@ export const Item = ({ type, children }: Props) => {
         : type === "session"
           ? "bg-gray-400"
           : "bg-gray-500";
+
   return (
     <Flex as="li" align="center" className="mb-12">
       <Flex

@@ -45,6 +45,7 @@ export const getStaticProps = async (context: GetStaticPropsContext) => {
   const year = context.params?.["year"];
   const slug = context.params?.["slug"];
   if (typeof year !== "string" || typeof slug !== "string") throw new Error("Missing params");
+
   return {
     props: {
       ...(await serverSideTranslations(
@@ -57,15 +58,17 @@ export const getStaticProps = async (context: GetStaticPropsContext) => {
     },
   };
 };
-const KeynotePage = ({ site, keynote }: Props) => {
+const KeynotePage = (props: Props) => {
+  const { site, keynote } = props;
   const { t } = useTranslation("keynote");
+
   return (
     <Layout active="conference" site={site} title={t("title")}>
       <section className="container mx-auto my-12 py-12">
         <article className="container mx-auto md:w-2/3 pb-12 p-8">
           <Typography className="mb-1 font-extrabold md:text-2xl text-indigo-600">
             <FontAwesomeIcon icon={faStar} />
-            <span className="ml-2">Keynote</span>
+            <span className="ml-2">{t("label")}</span>
           </Typography>
           <Typography
             as="h1"
@@ -86,7 +89,7 @@ const KeynotePage = ({ site, keynote }: Props) => {
           {keynote.speaker.presentation ? (
             <Link variant="text" isExternal href={keynote.speaker.presentation} target="_blank">
               <FontAwesomeIcon icon={faFilePdf} size="lg" className="mr-2 text-purple-500" />
-              Presentation
+              {t("presentation")}
             </Link>
           ) : null}
         </article>
@@ -96,7 +99,7 @@ const KeynotePage = ({ site, keynote }: Props) => {
               as="h3"
               className="text-2xl md:text-4xl font-extrabold text-center lg:text-center"
             >
-              About the speaker
+              {t("aboutSpeaker")}
             </Typography>
             <div className="flex-grow w-full mt-12">
               <KeynoteSpeakerCard speaker={keynote.speaker} enableLink={false} />

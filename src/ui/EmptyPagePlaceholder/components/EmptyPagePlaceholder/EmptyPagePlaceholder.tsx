@@ -9,7 +9,9 @@ type Props = {
   scale?: "2/5" | "1/2";
 };
 
-export const EmptyPagePlaceholder = ({ imageName, imageAlt, children, scale = "1/2" }: Props) => {
+export const EmptyPagePlaceholder = (props: Props) => {
+  const { imageName, imageAlt, children, scale = "1/2" } = props;
+
   return (
     <Flex
       direction="column"

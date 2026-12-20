@@ -15,7 +15,8 @@ type Props = { active: Section };
 
 type Menu = "conference" | "program";
 
-export const Navbar = ({ active }: Props) => {
+export const Navbar = (props: Props) => {
+  const { active } = props;
   const site = useConference();
   const navigation = useMenu();
   const { t } = useTranslation("common");

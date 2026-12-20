@@ -2,6 +2,7 @@ import { clsx } from "clsx";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { Link } from "@shared/ui/Link";
 import { useConference } from "@ui/ConferenceContext";
+import { useTranslation } from "next-i18next/pages";
 import { VideoConfLink } from "@ui/VideoConfLink";
 import type { VideoLink } from "@shared/lib/data";
 import { faFilePdf, faQuestionCircle } from "@fortawesome/free-regular-svg-icons";
@@ -11,12 +12,15 @@ type Props = {
   className?: string;
 };
 
-export const VideoConfCard = ({ links, className = "" }: Props) => {
+export const VideoConfCard = (props: Props) => {
+  const { links, className = "" } = props;
   const { year } = useConference();
+  const { t } = useTranslation("program");
   if (links.length === 0) {
     return <div className={className} />;
   }
   const boxColorClass = "border-gray-200 bg-gray-100";
+
   return (
     <div className={className}>
       <div className={clsx("border-2 px-6", boxColorClass)}>
@@ -39,7 +43,7 @@ export const VideoConfCard = ({ links, className = "" }: Props) => {
             >
               <FontAwesomeIcon icon={faQuestionCircle} className="mr-4" />
               <FontAwesomeIcon icon={faFilePdf} className="mr-4" />
-              How to use MTS Link
+              {t("guide")}
             </Link>
           </div>
         </div>

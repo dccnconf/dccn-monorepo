@@ -1,27 +1,40 @@
 import type { Fee } from "@shared/lib/data";
 import { FeesTable } from "../FeesTable/FeesTable";
 import { Typography } from "@shared/ui/Typography";
+import { useTranslation } from "next-i18next/pages";
 
-type Props = { fees: Fee[]; className?: string };
+type Props = {
+  fees: Fee[];
+  className?: string;
+  intro?: string;
+  noRefund?: string;
+  waived?: string;
+  vatNote?: string;
+};
 
-export const Fees = ({ fees, className = "" }: Props) => {
+export const Fees = (props: Props) => {
+  const { t } = useTranslation("home");
+  const {
+    fees,
+    className = "",
+    intro = t("fees.intro"),
+    noRefund = t("fees.noRefund"),
+    waived = t("fees.waived"),
+    vatNote = t("fees.vatNote"),
+  } = props;
+
   return (
     <div className={className}>
       <Typography variant="body" className="text-gray-700">
-        At least one author per accepted paper must pay the registration fee and present the paper
-        in the conference session where the paper is scheduled. Please note, that once the
-        registration payment is done,{" "}
-        <span className="text-red-800 font-bold">no refund is available</span>.
+        {intro} <span className="text-red-800 font-bold">{noRefund}</span>.
       </Typography>
 
       <Typography variant="body" className="text-gray-700 mt-8">
-        Registration fees are waived for invited keynote speakers and for invited reviewers. The
-        reviewers undertake to carefully and professionally evaluate at least 5 submitted
-        manuscripts in an objective and impartial manner.
+        {waived}
       </Typography>
 
       <Typography variant="body" className="text-gray-700 mt-8">
-        Registration fees below include VAT tax 20%.
+        {vatNote}
       </Typography>
 
       <FeesTable fees={fees} className="my-12" />

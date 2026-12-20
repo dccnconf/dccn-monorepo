@@ -10,24 +10,20 @@ export type FlexProps = HTMLAttributes<HTMLElement> & {
   justify?: keyof typeof justifications;
 };
 
-export const Flex = ({
-  as: Tag = "div",
-  direction = "row",
-  gap,
-  align,
-  justify,
-  className,
-  ...props
-}: FlexProps) => (
-  <Tag
-    {...props}
-    className={clsx(
-      "flex",
-      directions[direction],
-      gap && gaps[gap],
-      align && alignments[align],
-      justify && justifications[justify],
-      className,
-    )}
-  />
-);
+export const Flex = (props: FlexProps) => {
+  const { as: Tag = "div", direction = "row", gap, align, justify, className, ...rest } = props;
+
+  return (
+    <Tag
+      {...rest}
+      className={clsx(
+        "flex",
+        directions[direction],
+        gap && gaps[gap],
+        align && alignments[align],
+        justify && justifications[justify],
+        className,
+      )}
+    />
+  );
+};

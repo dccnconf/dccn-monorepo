@@ -8,5 +8,6 @@ export const lookup = <
 ): T => {
   const item = items.find((entry) => entry.slug === slug);
   if (!item) throw new Error(`Missing reference: ${slug}`);
+
   return item;
 };

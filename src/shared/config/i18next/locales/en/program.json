@@ -1,4 +1,21 @@
 {
   "title": "Schedule",
-  "heading": "Conference Schedule"
+  "heading": "Conference Schedule",
+  "usefulLinks": "You may find these links useful:",
+  "fullProgramPdf": "full conference program in PDF format",
+  "updatedOn": "updated on {{date}}",
+  "overviewPdf": "top view of the schedule grid in PDF format",
+  "plenarySessionProgram": "Plenary session program",
+  "plenarySection": "Plenary Session",
+  "trackLabel": "Track {{letter}}",
+  "trackName": "Track {{letter}}: {{name}}",
+  "room": "Room {{room}}",
+  "timeMs": "Time (MSK)",
+  "sessionLabel": "Session {{label}}",
+  "sessionTitle": "Session {{name}} (Room {{room}})",
+  "chairs": "Chairs:",
+  "backToTop": "Back to top",
+  "msk": "MSK",
+  "and": "and",
+  "guide": "How to use MTS Link"
 }

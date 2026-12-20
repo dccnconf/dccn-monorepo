@@ -9,7 +9,9 @@ type Props = {
   className?: string;
 };
 
-export const VideoConfLink = ({ link, className = "" }: Props) => {
+export const VideoConfLink = (props: Props) => {
+  const { link, className = "" } = props;
+
   return (
     <div className={className}>
       <Link
@@ -28,9 +30,11 @@ export const VideoConfLink = ({ link, className = "" }: Props) => {
 const getLinkIcon = (link: VideoLink) => {
   if (link.type === "teams") return faWindows;
   if (link.type === "youtube") return faYoutube;
+
   return faVideo;
 };
 const getLinkIconClassName = (link: VideoLink) => {
   if (link.type === "teams") return "ml-1 mr-3";
+
   return "mr-4";
 };

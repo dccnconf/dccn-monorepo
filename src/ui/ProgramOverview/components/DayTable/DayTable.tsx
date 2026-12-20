@@ -6,6 +6,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { Link } from "@shared/ui/Link";
 import { SingleSessionCell } from "../SingleSessionCell/SingleSessionCell";
 import type { Track } from "@shared/lib/data";
+import { useTranslation } from "next-i18next/pages";
 import { colors, time } from "@shared/utils";
 import type { Day, Interval } from "@shared/lib/data";
 
@@ -13,6 +14,7 @@ type Props = { day: Day; tracks: Track[] };
 
 const duration = (interval: Interval) => {
   const minutes = (Date.parse(interval.endTime) - Date.parse(interval.startTime)) / 60000;
+
   return [
     minutes >= 60 ? `${String(Math.floor(minutes / 60))}h` : "",
     minutes % 60 ? `${String(minutes % 60)}m` : "",
@@ -21,22 +23,27 @@ const duration = (interval: Interval) => {
     .trim();
 };
 
-export const DayTable = ({ day, tracks }: Props) => {
+export const DayTable = (props: Props) => {
+  const { day, tracks } = props;
+  const { t } = useTranslation("program");
   const parallel = !day.plenary && !day.closing;
+
   return (
     <div className="overflow-x-auto">
       <table className="min-w-full divide-y divide-gray-200">
         <thead>
           <tr>
-            <th className="lg:w-1/12 th pl-2">Time (MSK)</th>
+            <th className="lg:w-1/12 th pl-2">{t("timeMs")}</th>
             {parallel ? (
               tracks.map((track) => (
                 <th className="th text-center" key={track.slug}>
-                  <span className="block lg:hidden">Track {track.letter}</span>
-                  <span className="hidden lg:block">
-                    Track {track.letter}: {track.name}
+                  <span className="block lg:hidden">
+                    {t("trackLabel", { letter: track.letter })}
                   </span>
-                  <span className="hidden lg:block">(Room {track.room})</span>
+                  <span className="hidden lg:block">
+                    {t("trackName", { letter: track.letter, name: track.name })}
+                  </span>
+                  <span className="hidden lg:block">({t("room", { room: track.room })})</span>
                 </th>
               ))
             ) : (
@@ -57,6 +64,7 @@ export const DayTable = ({ day, tracks }: Props) => {
               {interval.sessions.some((s) => s.track) ? (
                 tracks.map((track) => {
                   const session = interval.sessions.find((s) => s.track === track.slug);
+
                   return (
                     <td
                       key={track.slug}
@@ -69,7 +77,7 @@ export const DayTable = ({ day, tracks }: Props) => {
                             className={clsx("mx-2", colors(track).text)}
                           />
                           <Link variant="text" isExternal href={`#${session.slug}`}>
-                            Session {session.label}
+                            {t("sessionLabel", { label: session.label })}
                           </Link>
                         </Flex>
                       )}

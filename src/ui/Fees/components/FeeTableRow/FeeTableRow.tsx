@@ -1,11 +1,14 @@
 import type { Fee } from "@shared/lib/data";
 import { FeeTableCell } from "../FeeTableCell/FeeTableCell";
 import { getFeeRow } from "../../getFeeRow";
+import { useTranslation } from "next-i18next/pages";
 
 type Props = { fee: Fee };
 
-export const FeeTableRow = ({ fee }: Props) => {
+export const FeeTableRow = (props: Props) => {
+  const { fee } = props;
   const { regular, ieee, discount } = getFeeRow(fee);
+  const { t } = useTranslation("home");
 
   return (
     <tr>
@@ -14,7 +17,11 @@ export const FeeTableRow = ({ fee }: Props) => {
         {regular.amount} {regular.currency}{" "}
         {regular.vat && (
           <div className="font-normal">
-            (incl. VAT ({regular.vat.rate}%) - {regular.vat.amount} {regular.currency})
+            {t("fees.inclVat", {
+              rate: regular.vat.rate,
+              amount: regular.vat.amount,
+              currency: regular.currency,
+            })}
           </div>
         )}
       </FeeTableCell>
@@ -27,7 +34,11 @@ export const FeeTableRow = ({ fee }: Props) => {
         </div>
         {ieee.vat && (
           <div className="text-sm text-green-500 font-bold">
-            (incl. VAT ({ieee.vat.rate}%) - {ieee.vat.amount} {ieee.currency})
+            {t("fees.inclVat", {
+              rate: ieee.vat.rate,
+              amount: ieee.vat.amount,
+              currency: ieee.currency,
+            })}
           </div>
         )}
       </FeeTableCell>

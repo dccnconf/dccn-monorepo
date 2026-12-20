@@ -1,13 +1,17 @@
 import type { Committees } from "@shared/lib/data";
 import { Flex } from "@shared/ui/Flex";
 import { Typography } from "@shared/ui/Typography";
+import { useTranslation } from "next-i18next/pages";
 
 type Props = {
   member: Committees["members"][number];
   className?: string;
 };
 
-export const MemberCard = ({ member, className = "" }: Props) => {
+export const MemberCard = (props: Props) => {
+  const { member, className = "" } = props;
+  const { t } = useTranslation("home");
+
   return (
     <div className={className}>
       <Flex align="center">
@@ -18,7 +22,9 @@ export const MemberCard = ({ member, className = "" }: Props) => {
         />
         <div className="self-start [overflow-wrap:anywhere]">
           {member.chair && (
-            <div className="mt-3 text-sm text-indigo-500 font-bold">General Chair</div>
+            <div className="mt-3 text-sm text-indigo-500 font-bold">
+              {t("committee.generalChair")}
+            </div>
           )}
           <Typography as="h6" className="text-lg font-bold text-black">
             {member.name}

@@ -29,6 +29,7 @@ export const Link = (props: LinkProps) => {
   if (props.isExternal) {
     // eslint-disable-next-line @typescript-eslint/no-unused-vars -- Keep component props off the anchor.
     const { isExternal, variant, rel, ...anchorProps } = props;
+
     return (
       <a
         {...anchorProps}
@@ -40,5 +41,6 @@ export const Link = (props: LinkProps) => {
 
   // eslint-disable-next-line @typescript-eslint/no-unused-vars -- Pass only Next.js link props.
   const { isExternal, variant, ...nextProps } = props;
+
   return <NextLink {...nextProps} className={styles} />;
 };

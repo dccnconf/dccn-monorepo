@@ -8,7 +8,9 @@ import { Typography } from "@shared/ui/Typography";
 
 type Props = Pick<Home, "deadlines" | "today">;
 
-export const Timeline = ({ deadlines, today }: Props) => {
+export const Timeline = (props: Props) => {
+  const { deadlines, today } = props;
+
   return (
     <div className="relative">
       <div className="border-r-4 border-gray-400 absolute h-full top-0 left-[22px]" />
@@ -17,6 +19,7 @@ export const Timeline = ({ deadlines, today }: Props) => {
           const passed = item.date <= today;
           const near = Date.parse(item.date) - Date.parse(today) < 10 * 86400000;
           const color = passed ? "text-indigo-300" : near ? "text-indigo-700" : "text-indigo-600";
+
           return (
             <Flex as="li" key={item.date} align="center" className="mb-6">
               <Flex

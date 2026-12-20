@@ -3,23 +3,56 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { Link } from "@shared/ui/Link";
 import { Typography } from "@shared/ui/Typography";
 import { useConference } from "@ui/ConferenceContext";
+import { useTranslation } from "next-i18next/pages";
 import { faArchive, faFilePdf, faLink } from "@fortawesome/free-solid-svg-icons";
 
-type Props = { className?: string };
+type Props = {
+  className?: string;
+  intro?: string;
+  introEnd?: string;
+  templateRu?: string;
+  templateEn?: string;
+  overleafIntro?: string;
+  overleafRu?: string;
+  overleafEn?: string;
+  blindReview?: string;
+  springerTitle?: string;
+  springerBody?: string;
+  springerPrevious?: string;
+  extendedIntro?: string;
+  springerTemplate?: string;
+  codeOfConduct?: string;
+};
 
-export const CFP = ({ className = "" }: Props) => {
+export const CFP = (props: Props) => {
   const site = useConference();
+  const { t } = useTranslation("authors");
+  const {
+    className = "",
+    intro = t("cfp.intro"),
+    introEnd = t("cfp.introEnd"),
+    templateRu = t("cfp.templateRu"),
+    templateEn = t("cfp.templateEn"),
+    overleafIntro = t("cfp.overleafIntro"),
+    overleafRu = t("cfp.overleafRu", { year: site.year }),
+    overleafEn = t("cfp.overleafEn", { year: site.year }),
+    blindReview = t("cfp.blindReview"),
+    springerTitle = t("cfp.springerTitle"),
+    springerBody = t("cfp.springerBody"),
+    springerPrevious = t("cfp.springerPrevious"),
+    extendedIntro = t("cfp.extendedIntro"),
+    springerTemplate = t("cfp.springerTemplate"),
+    codeOfConduct = t("cfp.codeOfConduct"),
+  } = props;
 
   return (
     <Flex direction="column" gap="8" className={className}>
       <Typography variant="body">
-        Authors are encouraged to submit their papers (4-6 pages) in Russian or English language via
-        the online registration system{" "}
+        {intro}{" "}
         <Link isExternal variant="indigo" href="https://uconfy.com" target="_blank">
           uConfy.com
         </Link>
-        . The accepted papers will be published in the Conference Proceedings volume (included into
-        the Russian Science Citation Index).
+        {introEnd}
       </Typography>
 
       <Flex direction="column" align="start" gap="4" className="pl-8">
@@ -29,7 +62,7 @@ export const CFP = ({ className = "" }: Props) => {
           href={`/${site.year}/downloads/DCCN${site.year}_LaTeX_RU.zip`}
         >
           <FontAwesomeIcon icon={faArchive} size="lg" className="mr-3" />
-          <span className="md:text-lg align-middle">Template in Russian</span>
+          <span className="md:text-lg align-middle">{templateRu}</span>
         </Link>
         <Link
           isExternal
@@ -37,49 +70,32 @@ export const CFP = ({ className = "" }: Props) => {
           href={`/${site.year}/downloads/DCCN${site.year}_LaTeX_ENG.zip`}
         >
           <FontAwesomeIcon icon={faArchive} size="lg" className="mr-3" />
-          <span className="md:text-lg align-middle">Template in English</span>
+          <span className="md:text-lg align-middle">{templateEn}</span>
         </Link>
       </Flex>
 
       <Flex direction="column" gap="4">
-        <Typography variant="body">
-          For your convenience, we made available the DCCN templates in the scientific authoring
-          platform Overleaf:
-        </Typography>
+        <Typography variant="body">{overleafIntro}</Typography>
 
         <Flex direction="column" align="start" gap="4" className="pl-8">
           <Link isExternal variant="indigo" href={site.overleaf.ru} target="_blank">
             <FontAwesomeIcon icon={faLink} size="lg" className="mr-3" />
-            <span className="text-lg align-middle">
-              Overleaf DCCN'{site.year} Submission Template (RUS)
-            </span>
+            <span className="text-lg align-middle">{overleafRu}</span>
           </Link>
           <Link isExternal variant="indigo" href={site.overleaf.en} target="_blank">
             <FontAwesomeIcon icon={faLink} size="lg" className="mr-3" />
-            <span className="text-lg align-middle">
-              Overleaf DCCN'{site.year} Submission Template (ENG)
-            </span>
+            <span className="text-lg align-middle">{overleafEn}</span>
           </Link>
         </Flex>
       </Flex>
 
-      <Typography variant="body">
-        Please note, that peer review is double-blind. In order to provide the possibility of
-        double-blind peer review, when first submitting the manuscripts the authors are asked to
-        leave empty all fields that may identify the authors (names, emails, affiliations, grant
-        support). In case a submission is not blinded, it will not move on to the review process.
-      </Typography>
+      <Typography variant="body">{blindReview}</Typography>
 
       <Flex direction="column" gap="4">
         <Typography as="h3" variant="subheading" className="md:mt-0">
-          Springer proceedings
+          {springerTitle}
         </Typography>
-        <Typography variant="body">
-          Traditionally, the revised selected submissions in English, recommended by the Program
-          Committee, appear as a stand-alone volume of selected extended papers published by
-          Springer in Lecture Notes in Computer Science and Communication in Computer and
-          Information Science series (indexed in Scopus).
-        </Typography>
+        <Typography variant="body">{springerBody}</Typography>
       </Flex>
 
       <div className="container mx-auto">
@@ -94,7 +110,7 @@ export const CFP = ({ className = "" }: Props) => {
       </div>
 
       <Typography variant="body">
-        Previous Springer proceedings are available at{" "}
+        {springerPrevious}{" "}
         <Link
           isExternal
           variant="indigo"
@@ -108,20 +124,16 @@ export const CFP = ({ className = "" }: Props) => {
       </Typography>
 
       <Flex direction="column" gap="4">
-        <Typography variant="body">
-          After a peer review and plagiarism check, authors of selected submissions will be invited
-          to submit their extended papers (12-15 pages in Springer template). After a second round
-          of review the accepted extended papers will be published by Springer (approval received).
-        </Typography>
+        <Typography variant="body">{extendedIntro}</Typography>
 
         <Flex direction="column" align="start" gap="4" className="pl-8">
           <Link isExternal variant="indigo" href={`/${site.year}/downloads/lncs.zip`}>
             <FontAwesomeIcon icon={faArchive} size="lg" className="mr-3" />
-            <span className="md:text-lg align-middle">Springer template</span>
+            <span className="md:text-lg align-middle">{springerTemplate}</span>
           </Link>
           <Link isExternal variant="indigo" href={`/${site.year}/downloads/code_of_conduct.pdf`}>
             <FontAwesomeIcon icon={faFilePdf} size="lg" className="mr-4" />
-            <span className="md:text-lg align-middle">Code of Conduct</span>
+            <span className="md:text-lg align-middle">{codeOfConduct}</span>
           </Link>
         </Flex>
       </Flex>

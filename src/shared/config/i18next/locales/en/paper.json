@@ -1,3 +1,6 @@
 {
-  "title": "Paper #{{id}}"
+  "title": "Paper #{{id}}",
+  "program": "Program",
+  "track": "Track {{letter}}",
+  "keynoteAbstract": "Keynote abstract"
 }

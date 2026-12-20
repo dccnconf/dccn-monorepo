@@ -14,10 +14,12 @@ type Props = {
   children: ReactNode;
 };
 
-export const Layout = ({ site, title, active, children }: Props) => {
+export const Layout = (props: Props) => {
+  const { site, title, active, children } = props;
   const name = `DCCN'${site.year}`;
   const icons = "/common/favicon";
   const pageTitle = title ? `${title} | ${name}` : name;
+
   return (
     <ConferenceContext.Provider value={site}>
       <Head>

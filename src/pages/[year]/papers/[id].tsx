@@ -29,6 +29,7 @@ export const getStaticProps = async (context: GetStaticPropsContext) => {
   const id = context.params?.["id"];
   if (typeof year !== "string" || typeof id !== "string") throw new Error("Missing params");
   const site = getConference(year);
+
   return {
     props: {
       ...(await serverSideTranslations(
@@ -41,19 +42,21 @@ export const getStaticProps = async (context: GetStaticPropsContext) => {
     },
   };
 };
-const PaperPage = ({ site, paper, session, track, start, duration }: Props) => {
+const PaperPage = (props: Props) => {
+  const { site, paper, session, track, start, duration } = props;
   const { t } = useTranslation("paper");
   const program = `/${site.year}/program`;
+
   return (
     <Layout active="program" site={site} title={t("title", { id: paper.id })}>
       <article className="container mx-auto md:w-2/3 py-12 px-4 break-words">
         <nav aria-label="Breadcrumbs" className="truncate text-sm sm:text-base max-w-sm mb-8">
           <Link variant="text" href={program}>
-            Program
+            {t("program")}
           </Link>
           <span className="mx-2">/</span>
           <Link variant="text" href={`${program}#${track.slug}`}>
-            Track {track.letter}
+            {t("track", { letter: track.letter })}
           </Link>
           <span className="mx-2">/</span>
           <Link variant="text" href={`${program}#${session}`}>
@@ -80,7 +83,7 @@ const PaperPage = ({ site, paper, session, track, start, duration }: Props) => {
           {paper.abstract}
           {paper.type === "plenary" && paper.slug && (
             <Link variant="text" href={`/${site.year}/keynotes/${paper.slug}`}>
-              Keynote abstract
+              {t("keynoteAbstract")}
             </Link>
           )}
         </div>

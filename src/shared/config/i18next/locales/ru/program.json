@@ -1,4 +1,21 @@
 {
   "title": "Расписание",
-  "heading": "Расписание конференции"
+  "heading": "Расписание конференции",
+  "usefulLinks": "Возможно, вам будут полезны эти ссылки:",
+  "fullProgramPdf": "полная программа конференции в формате PDF",
+  "updatedOn": "обновлено {{date}}",
+  "overviewPdf": "схема сетки расписания в формате PDF",
+  "plenarySessionProgram": "Программа пленарного заседания",
+  "plenarySection": "Пленарное заседание",
+  "trackLabel": "Трек {{letter}}",
+  "trackName": "Трек {{letter}}: {{name}}",
+  "room": "Аудитория {{room}}",
+  "timeMs": "Время (МСК)",
+  "sessionLabel": "Заседание {{label}}",
+  "sessionTitle": "Заседание {{name}} (аудитория {{room}})",
+  "chairs": "Председатели:",
+  "backToTop": "Наверх",
+  "msk": "МСК",
+  "and": "и",
+  "guide": "Как использовать MTS Link"
 }

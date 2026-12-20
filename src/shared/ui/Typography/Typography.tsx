@@ -13,14 +13,12 @@ export type TypographyProps = HTMLAttributes<HTMLElement> & {
   variant?: keyof typeof variants;
 };
 
-export const Typography = ({
-  as: Tag = "p",
-  variant,
-  className,
-  children,
-  ...props
-}: TypographyProps) => (
-  <Tag className={clsx(variant && variants[variant], className)} {...props}>
-    {children}
-  </Tag>
-);
+export const Typography = (props: TypographyProps) => {
+  const { as: Tag = "p", variant, className, children, ...rest } = props;
+
+  return (
+    <Tag className={clsx(variant && variants[variant], className)} {...rest}>
+      {children}
+    </Tag>
+  );
+};

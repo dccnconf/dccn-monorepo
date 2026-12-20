@@ -19,6 +19,7 @@ const groupDeadlines = (entries: Deadline[]): DeadlineGroup[] => {
       groups.push({ date: entry.date, oldDate: entry.oldDate ?? null, events: [entry] });
     }
   }
+
   return groups;
 };
 
@@ -26,6 +27,7 @@ export const getHome = (year: string) => {
   const dates = load(year, "deadlines.json", z.array(deadlineSchema)).sort((a, b) =>
     a.date.localeCompare(b.date),
   );
+
   return {
     ...getCommittees(year),
     speakers: getSpeakers(year),

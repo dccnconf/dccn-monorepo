@@ -19,6 +19,7 @@ const getOrganizations = (year: string) =>
 
 export const getOpeningChairs = (year: string) => {
   const organizations = getOrganizations(year);
+
   return load(year, "conference_opening_chairs.json", z.array(openingChairSchema)).map((chair) => ({
     ...chair,
     affiliations: chair.affiliations.map((ref) => lookup(organizations, ref.slug).name),
@@ -28,6 +29,7 @@ export type OpeningChair = ReturnType<typeof getOpeningChairs>[number];
 
 const sortName = (name: string) => {
   const index = name.includes(".") ? name.lastIndexOf(".") : name.lastIndexOf(" ");
+
   return name.slice(index + 1).trim() + " " + name.slice(0, index);
 };
 
@@ -53,8 +55,10 @@ export const getCommittees = (year: string) => {
     }))
     .sort((a, b) => {
       if (a.chair || b.chair) return (a.chair?.order ?? Infinity) - (b.chair?.order ?? Infinity);
+
       return sortName(a.name).localeCompare(sortName(b.name), "en");
     });
+
   return { sponsors, members, tpcMembers };
 };
 export type Committees = ReturnType<typeof getCommittees>;

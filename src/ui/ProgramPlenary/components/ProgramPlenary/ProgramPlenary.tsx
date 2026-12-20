@@ -9,13 +9,17 @@ import type { Plenary } from "@shared/lib/data";
 import { SpeakerSmallCard } from "@ui/KeynoteSpeakers";
 import { Typography } from "@shared/ui/Typography";
 import { useConference } from "@ui/ConferenceContext";
+import { useTranslation } from "next-i18next/pages";
 import { VideoConfCard } from "@ui/VideoConfCard";
 import { date, time } from "@shared/utils";
 
 type Props = { schedule: Plenary };
 
-export const ProgramPlenary = ({ schedule }: Props) => {
+export const ProgramPlenary = (props: Props) => {
+  const { schedule } = props;
   const { year } = useConference();
+  const { t } = useTranslation("program");
+
   return (
     <>
       <VideoConfCard links={schedule.links} className="mt-8" />
@@ -57,7 +61,7 @@ export const ProgramPlenary = ({ schedule }: Props) => {
                     <SpeakerSmallCard speaker={speaker} className="mt-2" />
                     {speaker.coauthor && (
                       <>
-                        <span className="hidden lg:block mt-2 mx-2">and</span>
+                        <span className="hidden lg:block mt-2 mx-2">{t("and")}</span>
                         <SpeakerSmallCard speaker={speaker.coauthor} className="mt-2" />
                       </>
                     )}

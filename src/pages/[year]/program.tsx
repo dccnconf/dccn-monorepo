@@ -28,6 +28,7 @@ export const getStaticProps = async (context: GetStaticPropsContext) => {
   const year = context.params?.["year"];
   if (typeof year !== "string") throw new Error("Missing year");
   const site = getConference(year);
+
   return {
     props: {
       ...(await serverSideTranslations(
@@ -42,8 +43,10 @@ export const getStaticProps = async (context: GetStaticPropsContext) => {
   };
 };
 
-const ProgramPage = ({ site, program, plenaries }: Props) => {
+const ProgramPage = (props: Props) => {
+  const { site, program, plenaries } = props;
   const { t } = useTranslation("program");
+
   return (
     <Layout site={site} title={t("title")} active="program">
       <section className="container mx-auto md:w-3/4 px-4 md:px-0" id="top">
@@ -56,7 +59,7 @@ const ProgramPage = ({ site, program, plenaries }: Props) => {
         {plenaries.map((day) => (
           <div key={day.date} className="container mx-auto md:w-3/4 px-4 md:px-0">
             <Typography as="h2" variant="heading" className="text-4xl leading-tight">
-              Plenary Session
+              {t("plenarySection")}
             </Typography>
             <Typography
               as="h3"
@@ -78,7 +81,7 @@ const ProgramPage = ({ site, program, plenaries }: Props) => {
         <section className={clsx("pt-4 pb-12", colors(track).bg)} id={track.slug} key={track.slug}>
           <div className="container mx-auto md:w-3/4 px-4 md:px-8 my-12">
             <Typography as="h2" variant="heading" className="text-4xl leading-tight">
-              Track {track.letter}
+              {t("trackLabel", { letter: track.letter })}
             </Typography>
             <Typography
               as="h3"
@@ -90,7 +93,7 @@ const ProgramPage = ({ site, program, plenaries }: Props) => {
               as="h4"
               className="text-xl font-bold text-center leading-tight mt-0 text-gray-500"
             >
-              Room {track.room}
+              {t("room", { room: track.room })}
             </Typography>
             <TrackProgram
               track={track}

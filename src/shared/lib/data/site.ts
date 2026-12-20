@@ -13,6 +13,7 @@ const readSite = () => {
 
   const sitePath = path.join(root, "site.json");
   cached = siteSchema.parse(JSON.parse(readFileSync(sitePath, "utf8")));
+
   return cached;
 };
 
@@ -28,6 +29,7 @@ export const getConference = (year: string) => {
   const settings = readSite().find((entry) => entry.year === year);
   if (!settings) throw new Error(`Unknown year: ${year}`);
   const tracks = load(year, "tracks.json", z.array(trackSchema)).sort((a, b) => a.order - b.order);
+
   return { ...settings, year, tracks };
 };
 

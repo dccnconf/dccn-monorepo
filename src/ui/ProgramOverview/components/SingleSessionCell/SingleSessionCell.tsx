@@ -11,7 +11,8 @@ type Props = {
   plenary: boolean;
 };
 
-export const SingleSessionCell = ({ interval, columns, plenary }: Props) => {
+export const SingleSessionCell = (props: Props) => {
+  const { interval, columns, plenary } = props;
   const { type } = interval;
   const session = interval.sessions[0];
   const icon = session
@@ -32,6 +33,7 @@ export const SingleSessionCell = ({ interval, columns, plenary }: Props) => {
           ? "bg-gray-100"
           : "";
   const label = session?.label ?? interval.label;
+
   return (
     <td
       colSpan={columns}

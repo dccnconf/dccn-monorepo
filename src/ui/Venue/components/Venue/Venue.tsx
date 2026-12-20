@@ -1,9 +1,11 @@
 import { Link } from "@shared/ui/Link";
 import { Typography } from "@shared/ui/Typography";
 import { useConference } from "@ui/ConferenceContext";
+import { useTranslation } from "next-i18next/pages";
 
 export const Venue = () => {
   const { venue } = useConference();
+  const { t } = useTranslation("home");
 
   return (
     <div className="block">
@@ -17,7 +19,7 @@ export const Venue = () => {
           {venue.description}
         </Typography>
         <Typography variant="body" className="md:mx-auto text-gray-700 mt-4 font-bold">
-          Address:
+          {t("venue.addressLabel")}
         </Typography>
         <Typography variant="body" className="md:mx-auto text-gray-700 italic">
           <Link isExternal variant="indigo" href={venue.url} target="_blank">
@@ -27,7 +29,7 @@ export const Venue = () => {
         </Typography>
         <Typography variant="body" className="md:mx-auto text-gray-700 mt-4 font-bold">
           <Link isExternal variant="indigo" href={venue.map} target="_blank">
-            View on Map
+            {t("venue.mapLabel")}
           </Link>
         </Typography>
       </div>

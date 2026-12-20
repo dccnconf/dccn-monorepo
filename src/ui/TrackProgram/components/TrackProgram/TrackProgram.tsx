@@ -5,6 +5,7 @@ import { Link } from "@shared/ui/Link";
 import type { Program } from "@shared/lib/data";
 import type { Track } from "@shared/lib/data";
 import { Typography } from "@shared/ui/Typography";
+import { useTranslation } from "next-i18next/pages";
 import { VideoConfLink } from "@ui/VideoConfLink";
 import { date, time } from "@shared/utils";
 
@@ -13,11 +14,14 @@ type Props = {
   sessions: Program["sessions"];
 };
 
-export const TrackProgram = ({ track, sessions }: Props) => {
+export const TrackProgram = (props: Props) => {
+  const { track, sessions } = props;
+  const { t } = useTranslation("program");
+
   return sessions.map((session) => (
     <div key={session.slug} id={session.slug}>
       <Typography as="h5" className="text-2xl font-extrabold mt-8 mb-1 leading-tight">
-        Session {session.name} (Room {track.room})
+        {t("sessionTitle", { name: session.name, room: track.room })}
       </Typography>
       <Typography className="text-lg font-extrabold mt-0 text-indigo-600 leading-tight mb-2">
         {date(session.date, "track")},{" "}
@@ -33,7 +37,7 @@ export const TrackProgram = ({ track, sessions }: Props) => {
           as="h6"
           className="text-lg font-extrabold text-gray-600 leading-tight mb-1 sm:mb-0"
         >
-          Chairs:
+          {t("chairs")}
         </Typography>
         <ul className="pl-4 mb-4 list-disc sm:pl-0 sm:mb-0 sm:list-none sm:flex">
           {session.chairs.map((chair, index) => (
@@ -51,7 +55,7 @@ export const TrackProgram = ({ track, sessions }: Props) => {
               <td className="border border-gray-300 px-2 text-gray-700 leading-tight tracking-tighter text-sm py-2 w-20 lg:w-24">
                 <div className="text-gray-700 font-bold">
                   {time(lecture.startTime)}
-                  <span className="text-xs ml-1">MSK</span>
+                  <span className="text-xs ml-1">{t("msk")}</span>
                 </div>
                 <div className="text-gray-600 italic">
                   <FontAwesomeIcon icon={faClock} className="mr-1" />
@@ -59,12 +63,7 @@ export const TrackProgram = ({ track, sessions }: Props) => {
                 </div>
               </td>
               <td className="border border-gray-300 px-2 text-gray-700 leading-tight py-2 break-words">
-                <Link
-                  variant="text"
-                  prefetch={false}
-
-                  href={lecture.href}
-                >
+                <Link variant="text" prefetch={false} href={lecture.href}>
                   {lecture.title}
                 </Link>
                 <div className="text-sm">{lecture.authors.join(", ")}</div>
@@ -76,7 +75,7 @@ export const TrackProgram = ({ track, sessions }: Props) => {
       <Typography className="mt-2 mb-10">
         <Link variant="text" isExternal href="#top">
           <FontAwesomeIcon icon={faAngleUp} className="mr-1" />
-          Back to top
+          {t("backToTop")}
         </Link>
       </Typography>
     </div>

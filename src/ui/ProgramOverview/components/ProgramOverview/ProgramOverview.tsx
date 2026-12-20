@@ -7,18 +7,22 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { Link } from "@shared/ui/Link";
 import { Typography } from "@shared/ui/Typography";
 import { useConference } from "@ui/ConferenceContext";
+import { useTranslation } from "next-i18next/pages";
 import { VideoConfCard } from "@ui/VideoConfCard";
 import { colors, date, trackIcons } from "@shared/utils";
 
 type Props = { days: Day[] };
 
-export const ProgramOverview = ({ days }: Props) => {
+export const ProgramOverview = (props: Props) => {
+  const { days } = props;
   const { year, tracks, programUpdated } = useConference();
+  const { t } = useTranslation("program");
+
   return (
     <div className="mt-8">
       <div className="border-b-2 pb-8">
         <Typography variant="body" className="mb-4 text-gray-700 leading-7">
-          You may find these links useful:
+          {t("usefulLinks")}
         </Typography>
         <ul className="list-disc pl-4">
           {["program_overview", "program"].map((file) => (
@@ -37,10 +41,10 @@ export const ProgramOverview = ({ days }: Props) => {
                 -{" "}
                 {file === "program" ? (
                   <>
-                    full conference program in PDF format <b>(updated on {programUpdated})</b>
+                    {t("fullProgramPdf")} <b>({t("updatedOn", { date: programUpdated })})</b>
                   </>
                 ) : (
-                  "top view of the schedule grid in PDF format"
+                  t("overviewPdf")
                 )}
               </span>
             </li>
@@ -48,7 +52,7 @@ export const ProgramOverview = ({ days }: Props) => {
           <li>
             <Link variant="text" isExternal href="#plenary" className="text-lg leading-7">
               <FontAwesomeIcon icon={faStar} className="mr-2 text-yellow-500" />
-              Plenary session program
+              {t("plenarySessionProgram")}
             </Link>
           </li>
           {tracks.map((track) => (
@@ -58,7 +62,7 @@ export const ProgramOverview = ({ days }: Props) => {
                   icon={trackIcons[track.icon]}
                   className={clsx("mr-2", colors(track).strong)}
                 />
-                Track {track.letter}: {track.name}
+                {t("trackName", { letter: track.letter, name: track.name })}
               </Link>
             </li>
           ))}

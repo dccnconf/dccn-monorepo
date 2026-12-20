@@ -6,7 +6,9 @@ type Props = {
   className?: string;
 };
 
-export const TpcMembersList = ({ members, className = "" }: Props) => {
+export const TpcMembersList = (props: Props) => {
+  const { members, className = "" } = props;
+
   return (
     <div className={className}>
       <div className="grid grid-flow-row [overflow-wrap:anywhere] grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-6">

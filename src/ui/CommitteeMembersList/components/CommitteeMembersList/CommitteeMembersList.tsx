@@ -8,7 +8,9 @@ type Props = {
   className?: string;
 };
 
-export const CommitteeMembersList = ({ members, className = "" }: Props) => {
+export const CommitteeMembersList = (props: Props) => {
+  const { members, className = "" } = props;
+
   return (
     <Flex direction="column" className={clsx("md:flex-row md:flex-wrap", className)}>
       {members.map((member) => (

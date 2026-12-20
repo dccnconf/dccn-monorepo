@@ -4,7 +4,9 @@ import { Typography } from "@shared/ui/Typography";
 
 type Props = { member: Member; className?: string };
 
-export const TpcMember = ({ member, className = "" }: Props) => {
+export const TpcMember = (props: Props) => {
+  const { member, className = "" } = props;
+
   return (
     <div className={className}>
       <ChairContent member={member} />

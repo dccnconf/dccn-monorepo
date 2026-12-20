@@ -13,6 +13,7 @@ import {
 export const useMenu = () => {
   const { year, tracks } = useConference();
   const { t } = useTranslation("common");
+
   return {
     conference: [
       { path: `/${year}#about`, icon: faInfo, label: t("nav.about"), comment: t("comments.about") },

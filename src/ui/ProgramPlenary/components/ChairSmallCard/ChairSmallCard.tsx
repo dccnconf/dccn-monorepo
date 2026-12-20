@@ -6,7 +6,9 @@ type Props = {
   className?: string;
 };
 
-export const ChairSmallCard = ({ chair, className = "font-medium text-gray-700" }: Props) => {
+export const ChairSmallCard = (props: Props) => {
+  const { chair, className = "font-medium text-gray-700" } = props;
+
   return (
     <div className={className}>
       <Flex align="center">

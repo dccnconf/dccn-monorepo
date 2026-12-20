@@ -12,6 +12,7 @@ export type { VideoLink } from "../schema";
 export const getPlenaries = (year: string) => {
   const chairs = getOpeningChairs(year);
   const people = getSpeakers(year);
+
   return load(year, "plenary.json", plenaryScheduleSchema).map((day) => ({
     ...day,
     parts: day.parts.map((part) => ({
@@ -19,6 +20,7 @@ export const getPlenaries = (year: string) => {
       chairs: part.chairs.map((slug) => lookup(chairs, slug)),
       lectures: part.lectures.map((lecture) => {
         const speaker = lookup(people, lecture.speaker.slug);
+
         return { ...lecture, speaker, title: getTalk(year, speaker.slug).title };
       }),
     })),
@@ -32,6 +34,7 @@ const loadPapers = (year: string): Map<number, Paper> => {
     "papers_update.json",
     z.array(paperSchema.partial().required({ id: true })),
   );
+
   return new Map(
     cached.map((paper) => [
       paper.id,
@@ -48,10 +51,12 @@ const buildDays = (schedule: Schedule) => {
     intervals: day.intervals.map((interval) => {
       if (!interval.startTime.startsWith(day.date) || interval.endTime <= interval.startTime)
         throw new Error(`Invalid interval ${interval.startTime} on ${day.date}`);
+
       return {
         ...interval,
         sessions: interval.sessions.map((ref) => {
           const { slug, label, track } = lookup(schedule.sessions, ref.slug);
+
           return { slug, label: label ?? slug, track: track?.slug ?? null };
         }),
       };
@@ -70,6 +75,7 @@ const buildLecture = (
   const minutes = lecture.duration
     ? parseInt(lecture.duration, 10)
     : schedule.common.lecture.duration.minutes;
+
   return {
     startTime: lecture.startTime,
     minutes,
@@ -99,11 +105,13 @@ const buildSession = (
   const lectures = item.lectures.map((lecture) => {
     if (!lecture.startTime.startsWith(day.date))
       throw new Error(`Invalid lecture ${String(lecture.paperId)} in ${item.slug}`);
+
     return buildLecture(lecture, schedule, papers, year);
   });
   const first = lectures[0];
   const last = lectures.at(-1);
   if (!first || !last) throw new Error(`Empty session ${item.slug}`);
+
   return [
     {
       slug: item.slug,
@@ -132,6 +140,7 @@ export const getPaperDetail = ({ year, tracks }: Conference, id: number) => {
   const paper = loadPapers(year).get(id);
   if (!paper || !session?.track || !lecture)
     throw new Error(`Missing paper or session ${year}/${String(id)}`);
+
   return {
     paper,
     session: session.slug,
@@ -148,6 +157,7 @@ export const getProgram = ({ year, tracks }: Conference) => {
   const sessions = schedule.sessions.flatMap((item) =>
     buildSession(item, schedule, papers, tracks, days, year),
   );
+
   return { days, sessions };
 };
 

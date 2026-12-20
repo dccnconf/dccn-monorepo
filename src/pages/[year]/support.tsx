@@ -23,6 +23,7 @@ export const getStaticPaths = () => {
 export const getStaticProps = async (context: GetStaticPropsContext) => {
   const year = context.params?.["year"];
   if (typeof year !== "string") throw new Error("Missing year");
+
   return {
     props: {
       ...(await serverSideTranslations(
@@ -35,8 +36,10 @@ export const getStaticProps = async (context: GetStaticPropsContext) => {
   };
 };
 
-const SupportPage = ({ site }: Props) => {
+const SupportPage = (props: Props) => {
+  const { site } = props;
   const { t } = useTranslation("support");
+
   return (
     <Layout site={site} active="support" title={t("title")}>
       <section className="container mx-auto md:w-3/4 px-4 md:px-0" id="contact">
@@ -52,7 +55,7 @@ const SupportPage = ({ site }: Props) => {
             variant="body"
             className="text-gray-800 text-center md:text-left px-4 md:px-0"
           >
-            If you have any questions, please write us:
+            {t("body")}
             <br />
             <Link
               isExternal

@@ -16,6 +16,7 @@ import { SponsorsImageGallery } from "@ui/SponsorsImageGallery";
 import { Timeline } from "@ui/Timeline";
 import { TpcMembersList } from "@ui/TpcMembersList";
 import { Typography } from "@shared/ui/Typography";
+import { useTranslation } from "next-i18next/pages";
 import { Venue } from "@ui/Venue";
 
 type Props = Awaited<ReturnType<typeof getStaticProps>>["props"];
@@ -32,6 +33,7 @@ export const getStaticPaths = () => {
 export const getStaticProps = async (context: GetStaticPropsContext) => {
   const year = context.params?.["year"];
   if (typeof year !== "string") throw new Error("Missing year");
+
   return {
     props: {
       ...(await serverSideTranslations(
@@ -45,17 +47,10 @@ export const getStaticProps = async (context: GetStaticPropsContext) => {
   };
 };
 
-const Home = ({
-  site,
-  topics,
-  deadlines,
-  today,
-  speakers,
-  members,
-  tpcMembers,
-  sponsors,
-  fees,
-}: Props) => {
+const Home = (props: Props) => {
+  const { site, topics, deadlines, today, speakers, members, tpcMembers, sponsors, fees } = props;
+  const { t } = useTranslation("home");
+
   return (
     <Layout site={site} active="conference">
       <div className="lg:pb-12">
@@ -64,7 +59,7 @@ const Home = ({
       <section id="about" className="pt-12 bg-gray-100">
         <div className="container mx-auto px-4 pb-12 xl:w-1/2">
           <Typography as="h2" variant="heading">
-            About
+            {t("sections.about")}
           </Typography>
           <div className="py-12 text-gray-600">
             <About topics={topics} />
@@ -74,14 +69,14 @@ const Home = ({
       <section id="keynotes" className="mt-12">
         <div className="container mx-auto px-4 pb-12 lg:w-3/4">
           <Typography as="h2" variant="heading">
-            Keynote Speakers
+            {t("sections.keynotes")}
           </Typography>
           <KeynoteSpeakers className="mt-12" speakers={speakers} />
         </div>
       </section>
       <section id="timeline" className="pt-12">
         <Typography as="h2" variant="heading">
-          Timeline
+          {t("sections.timeline")}
         </Typography>
         <div className="container mx-auto px-4 pb-12 lg:w-1/2">
           <Timeline deadlines={deadlines} today={today} />
@@ -89,7 +84,7 @@ const Home = ({
       </section>
       <section id="venue" className="pt-12">
         <Typography as="h2" variant="heading">
-          Venue
+          {t("sections.venue")}
         </Typography>
         <div className="container mx-auto px-4 pb-12 lg:w-1/2">
           <Venue />
@@ -97,7 +92,7 @@ const Home = ({
       </section>
       <section id="fees" className="pt-12 bg-purple-100">
         <Typography as="h2" variant="heading">
-          Registration & Fees
+          {t("sections.fees")}
         </Typography>
         <div className="container mx-auto px-4 pb-12 lg:w-1/2">
           <Fees className="mt-8" fees={fees} />
@@ -108,7 +103,7 @@ const Home = ({
               href={`/${site.year}/downloads/payment_details.pdf`}
               target="_blank"
             >
-              Payment details
+              {t("fees.paymentDetails")}
             </Link>
           </Typography>
         </div>
@@ -117,10 +112,10 @@ const Home = ({
         <div className="container mx-auto px-4 pb-12 lg:w-3/4">
           <div className="mb-16">
             <Typography as="h2" variant="heading">
-              Organizers
+              {t("sections.organizers")}
             </Typography>
             <Typography as="h3" variant="subheading" className="mt-12">
-              Organizing committee
+              {t("sections.organizingCommittee")}
             </Typography>
             <CommitteeMembersList
               members={members}
@@ -129,7 +124,7 @@ const Home = ({
           </div>
           <div>
             <Typography as="h3" variant="subheading">
-              Organizers & sponsors
+              {t("sections.organizersSponsors")}
             </Typography>
             <Typography className="md:leading-7 md:text-xl md:mx-auto text-gray-700 lg:w-3/4 text-center mt-4">
               {site.sponsorNote}
@@ -141,7 +136,7 @@ const Home = ({
           </div>
           <div>
             <Typography as="h3" variant="subheading">
-              Technical Program Committee
+              {t("sections.technicalProgramCommittee")}
             </Typography>
             <TpcMembersList members={tpcMembers} className="container mt-8 mx-auto lg:w-3/4" />
           </div>
@@ -150,7 +145,7 @@ const Home = ({
       <section id="previous-events" className="pt-12 bg-gray-100">
         <div className="container mx-auto px-4 pb-12 xl:w-2/3">
           <Typography as="h2" variant="heading">
-            Previous Events
+            {t("sections.previousEvents")}
           </Typography>
           <Flex direction="column-reverse" justify="center" align="center" className="xl:flex-row">
             <div className="py-12 text-gray-600 xl:w-1/2 ">
@@ -158,8 +153,7 @@ const Home = ({
                 {site.previousEvents.map((event) => (
                   <li className="mb-4" key={event.year}>
                     <Link variant="text" isExternal href={event.url} target="_blank">
-                      {event.edition} International Conference on Distributed Computer and
-                      Communication Networks DCCN {event.year}
+                      {t("previous.label", { edition: event.edition, year: event.year })}
                     </Link>
                   </li>
                 ))}
