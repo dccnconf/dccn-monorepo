@@ -3,12 +3,13 @@ import { getConference } from "@shared/lib/data";
 import type { GetStaticPropsContext } from "next";
 import { getYearsWithPage } from "@shared/lib/data";
 import { Layout } from "@ui/Layout";
-import nextI18NextConfig from "../../shared/types/next-i18next.config.mjs";
+import nextI18NextConfig from "../../../next-i18next.config.mjs";
 import { ProgramOverview } from "@ui/ProgramOverview";
 import { ProgramPlenary } from "@ui/ProgramPlenary";
 import { serverSideTranslations } from "next-i18next/pages/serverSideTranslations";
 import { TrackProgram } from "@ui/TrackProgram";
 import { Typography } from "@shared/ui/Typography";
+import { useTranslation } from "next-i18next/pages";
 import { colors, date } from "@shared/utils";
 import { getPlenaries, getProgram } from "@shared/lib/data";
 
@@ -29,7 +30,11 @@ export const getStaticProps = async (context: GetStaticPropsContext) => {
   const site = getConference(year);
   return {
     props: {
-      ...(await serverSideTranslations(context.locale ?? "en", ["common"], nextI18NextConfig)),
+      ...(await serverSideTranslations(
+        context.locale ?? "en",
+        ["common", "program"],
+        nextI18NextConfig,
+      )),
       site,
       program: getProgram(site),
       plenaries: getPlenaries(year),
@@ -38,11 +43,12 @@ export const getStaticProps = async (context: GetStaticPropsContext) => {
 };
 
 const ProgramPage = ({ site, program, plenaries }: Props) => {
+  const { t } = useTranslation("program");
   return (
-    <Layout site={site} title="Schedule" active="program">
+    <Layout site={site} title={t("title")} active="program">
       <section className="container mx-auto md:w-3/4 px-4 md:px-0" id="top">
         <Typography as="h1" variant="heading" className="mt-8">
-          Conference Schedule
+          {t("heading")}
         </Typography>
         <ProgramOverview days={program.days} />
       </section>

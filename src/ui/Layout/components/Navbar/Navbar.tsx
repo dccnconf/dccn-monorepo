@@ -19,46 +19,48 @@ export const Navbar = ({ active }: Props) => {
   const site = useConference();
   const navigation = useMenu();
   const { t } = useTranslation("common");
- 
+
   const [open, setOpen] = useState<Menu | "mobile" | null>(null);
-  
+
   const container = useRef<HTMLDivElement>(null);
-  
-  const close = () => { setOpen(null); };
-  
+
+  const close = () => {
+    setOpen(null);
+  };
+
   useEffect(() => {
     if (!open) return;
-    
+
     const outside = (event: PointerEvent) => {
       if (event.target instanceof Node && !container.current?.contains(event.target)) close();
     };
-    
+
     const escape = (event: KeyboardEvent) => {
       if (event.key === "Escape") close();
     };
-    
+
     document.addEventListener("pointerdown", outside);
     document.addEventListener("keydown", escape);
-    
+
     return () => {
       document.removeEventListener("pointerdown", outside);
       document.removeEventListener("keydown", escape);
     };
   }, [open]);
-  
+
   const brand = (
     <Link href={`/${site.year}`} onClick={close} className="font-bold">
       DCCN'{site.year}
     </Link>
   );
-  
+
   const style = (section: Section) => {
     return clsx(
       "text-base leading-6 font-medium hover:text-gray-900 transition duration-150",
       active === section ? "text-gray-900" : "text-gray-500",
     );
   };
-  
+
   const items = (menu: Menu) => {
     return navigation[menu].map((item) => (
       <Link
@@ -77,7 +79,7 @@ export const Navbar = ({ active }: Props) => {
       </Link>
     ));
   };
-  
+
   const dropdown = (menu: Menu, label: string) => {
     return (
       <div className="relative">
@@ -114,7 +116,7 @@ export const Navbar = ({ active }: Props) => {
       </div>
     );
   };
-  
+
   return (
     <div ref={container} className="relative bg-white mx-auto px-4 sm:px-6">
       <Flex

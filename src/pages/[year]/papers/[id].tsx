@@ -5,9 +5,10 @@ import type { GetStaticPropsContext } from "next";
 import { getYearsWithPage } from "@shared/lib/data";
 import { Layout } from "@ui/Layout";
 import { Link } from "@shared/ui/Link";
-import nextI18NextConfig from "../../../shared/types/next-i18next.config.mjs";
+import nextI18NextConfig from "../../../../next-i18next.config.mjs";
 import { serverSideTranslations } from "next-i18next/pages/serverSideTranslations";
 import { Typography } from "@shared/ui/Typography";
+import { useTranslation } from "next-i18next/pages";
 import { date, time } from "@shared/utils";
 import { getPaperDetail, getPaperIds } from "@shared/lib/data";
 
@@ -30,16 +31,21 @@ export const getStaticProps = async (context: GetStaticPropsContext) => {
   const site = getConference(year);
   return {
     props: {
-      ...(await serverSideTranslations(context.locale ?? "en", ["common"], nextI18NextConfig)),
+      ...(await serverSideTranslations(
+        context.locale ?? "en",
+        ["common", "paper"],
+        nextI18NextConfig,
+      )),
       site,
       ...getPaperDetail(site, Number(id)),
     },
   };
 };
 const PaperPage = ({ site, paper, session, track, start, duration }: Props) => {
+  const { t } = useTranslation("paper");
   const program = `/${site.year}/program`;
   return (
-    <Layout active="program" site={site} title={`Paper #${String(paper.id)}`}>
+    <Layout active="program" site={site} title={t("title", { id: paper.id })}>
       <article className="container mx-auto md:w-2/3 py-12 px-4 break-words">
         <nav aria-label="Breadcrumbs" className="truncate text-sm sm:text-base max-w-sm mb-8">
           <Link variant="text" href={program}>

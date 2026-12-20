@@ -9,10 +9,11 @@ import { Layout } from "@ui/Layout";
 import { Link } from "@shared/ui/Link";
 import { getKeynote as loadKeynote } from "@shared/lib/data";
 import { default as Markdown } from "react-markdown";
-import nextI18NextConfig from "../../../shared/types/next-i18next.config.mjs";
+import nextI18NextConfig from "../../../../next-i18next.config.mjs";
 import { serverSideTranslations } from "next-i18next/pages/serverSideTranslations";
 import { SpeakerSmallCard } from "@ui/KeynoteSpeakers";
 import { Typography } from "@shared/ui/Typography";
+import { useTranslation } from "next-i18next/pages";
 import { faFilePdf, faStar } from "@fortawesome/free-regular-svg-icons";
 
 type Props = Awaited<ReturnType<typeof getStaticProps>>["props"];
@@ -46,15 +47,20 @@ export const getStaticProps = async (context: GetStaticPropsContext) => {
   if (typeof year !== "string" || typeof slug !== "string") throw new Error("Missing params");
   return {
     props: {
-      ...(await serverSideTranslations(context.locale ?? "en", ["common"], nextI18NextConfig)),
+      ...(await serverSideTranslations(
+        context.locale ?? "en",
+        ["common", "keynote"],
+        nextI18NextConfig,
+      )),
       site: getConference(year),
       keynote: loadKeynote(year, slug),
     },
   };
 };
 const KeynotePage = ({ site, keynote }: Props) => {
+  const { t } = useTranslation("keynote");
   return (
-    <Layout active="conference" site={site} title="Keynote">
+    <Layout active="conference" site={site} title={t("title")}>
       <section className="container mx-auto my-12 py-12">
         <article className="container mx-auto md:w-2/3 pb-12 p-8">
           <Typography className="mb-1 font-extrabold md:text-2xl text-indigo-600">

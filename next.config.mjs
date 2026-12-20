@@ -10,6 +10,7 @@ const currentYear = sites
 /** @type {import("next").NextConfig} */
 const config = {
   i18n: nextI18NextConfig.i18n,
+  allowedDevOrigins: ["127.0.0.1", "localhost"],
   redirects: () => {
     return [{ source: "/", destination: `/${currentYear}`, permanent: false }];
   },

@@ -24,8 +24,8 @@
     "schedule": "General schedule of DCCN'{{year}} conference",
     "plenary": "Keynote speakers and presentations"
   },
-  "program": {
-    "track": "Track {{letter}}: {{name}}",
+  "tracks": {
+    "label": "Track {{letter}}: {{name}}",
     "room": "Room {{room}}"
   },
   "footer": {

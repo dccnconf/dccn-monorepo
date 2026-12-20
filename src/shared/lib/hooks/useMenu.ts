@@ -63,8 +63,8 @@ export const useMenu = () => {
       ...tracks.map((track) => ({
         path: `/${year}/program#${track.slug}`,
         icon: trackIcons[track.icon],
-        label: t("program.track", { letter: track.letter, name: track.name }),
-        comment: t("program.room", { room: String(track.room) }),
+        label: t("tracks.label", { letter: track.letter, name: track.name }),
+        comment: t("tracks.room", { room: String(track.room) }),
       })),
     ],
   };

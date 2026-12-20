@@ -6,10 +6,24 @@ import { default as tseslint } from "typescript-eslint";
 import { defineConfig, globalIgnores } from "eslint/config";
 
 export default defineConfig(
-  globalIgnores(["dist/**", "coverage/**", ".next/**", ".idea/**", ".vscode/**"]),
+  globalIgnores([
+    "dist/**",
+    "coverage/**",
+    ".next/**",
+    ".idea/**",
+    ".vscode/**",
+    ".playwright-browsers/**",
+    "playwright-report/**",
+    "test-results/**",
+  ]),
   {
     files: ["**/*.{js,mjs,cjs}"],
     extends: [js.configs.recommended],
+    languageOptions: { globals: globals.node },
+  },
+  {
+    files: ["tests/**/*.ts", "playwright.config.ts"],
+    extends: [tseslint.configs.recommended],
     languageOptions: { globals: globals.node },
   },
   {

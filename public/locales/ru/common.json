@@ -24,8 +24,8 @@
     "schedule": "Общее расписание конференции DCCN'{{year}}",
     "plenary": "Приглашённые докладчики и презентации"
   },
-  "program": {
-    "track": "Трек {{letter}}: {{name}}",
+  "tracks": {
+    "label": "Трек {{letter}}: {{name}}",
     "room": "Аудитория {{room}}"
   },
   "footer": {

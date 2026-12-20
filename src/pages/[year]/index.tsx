@@ -10,7 +10,7 @@ import { Hero } from "@ui/Hero";
 import { KeynoteSpeakers } from "@ui/KeynoteSpeakers";
 import { Layout } from "@ui/Layout";
 import { Link } from "@shared/ui/Link";
-import nextI18NextConfig from "../../shared/types/next-i18next.config.mjs";
+import nextI18NextConfig from "../../../next-i18next.config.mjs";
 import { serverSideTranslations } from "next-i18next/pages/serverSideTranslations";
 import { SponsorsImageGallery } from "@ui/SponsorsImageGallery";
 import { Timeline } from "@ui/Timeline";
@@ -34,7 +34,11 @@ export const getStaticProps = async (context: GetStaticPropsContext) => {
   if (typeof year !== "string") throw new Error("Missing year");
   return {
     props: {
-      ...(await serverSideTranslations(context.locale ?? "en", ["common"], nextI18NextConfig)),
+      ...(await serverSideTranslations(
+        context.locale ?? "en",
+        ["common", "home"],
+        nextI18NextConfig,
+      )),
       site: getConference(year),
       ...getHome(year),
     },

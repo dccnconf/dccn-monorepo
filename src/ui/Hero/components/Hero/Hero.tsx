@@ -5,9 +5,11 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { Link } from "@shared/ui/Link";
 import { Typography } from "@shared/ui/Typography";
 import { useConference } from "@ui/ConferenceContext";
+import { useTranslation } from "next-i18next/pages";
 
 export const Hero = () => {
   const site = useConference();
+  const { t } = useTranslation("home");
 
   return (
     <Flex
@@ -23,9 +25,9 @@ export const Hero = () => {
           as="h1"
           className="text-4xl tracking-tight leading-10 font-extrabold text-gray-900 sm:text-5xl sm:leading-none md:text-6xl"
         >
-          Distributed Computer and Communication Networks:
+          {t("hero.title")}
           <br />
-          <span className="text-indigo-600">Control, Computation, Communications</span>
+          <span className="text-indigo-600">{t("hero.subtitle")}</span>
         </Typography>
 
         <br className="hidden lg:block lg:mt-12" />
