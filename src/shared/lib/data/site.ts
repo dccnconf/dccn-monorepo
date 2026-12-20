@@ -1,13 +1,15 @@
 import path from "node:path";
 import { readFileSync } from "node:fs";
 import { z } from "zod";
-import { root, load } from "./io";
+import { load, root } from "./io";
 import { type Site, siteSchema, trackSchema } from "../schema";
 
 let cached: Site | null = null;
 
 const readSite = () => {
-  if (cached) { return cached; }
+  if (cached) {
+    return cached;
+  }
 
   const sitePath = path.join(root, "site.json");
   cached = siteSchema.parse(JSON.parse(readFileSync(sitePath, "utf8")));

@@ -9,11 +9,13 @@ import { Layout } from "@ui/Layout";
 import { Link } from "@shared/ui/Link";
 import { getKeynote as loadKeynote } from "@shared/lib/data";
 import { default as Markdown } from "react-markdown";
+import nextI18NextConfig from "../../../shared/types/next-i18next.config.mjs";
+import { serverSideTranslations } from "next-i18next/pages/serverSideTranslations";
 import { SpeakerSmallCard } from "@ui/KeynoteSpeakers";
 import { Typography } from "@shared/ui/Typography";
 import { faFilePdf, faStar } from "@fortawesome/free-regular-svg-icons";
 
-type Props = ReturnType<typeof getStaticProps>["props"];
+type Props = Awaited<ReturnType<typeof getStaticProps>>["props"];
 
 const markdownComponents: Components = {
   a: ({ href, children, title }) =>
@@ -28,19 +30,27 @@ const markdownComponents: Components = {
 
 export const getStaticPaths = () => {
   return {
-    paths: getYearsWithPage("keynotes").flatMap((year) =>
-      getSpeakers(year)
-        .filter((speaker) => !speaker.tba)
-        .map((speaker) => ({ params: { year, slug: speaker.slug } })),
+    paths: nextI18NextConfig.i18n.locales.flatMap((locale) =>
+      getYearsWithPage("keynotes").flatMap((year) =>
+        getSpeakers(year)
+          .filter((speaker) => !speaker.tba)
+          .map((speaker) => ({ params: { year, slug: speaker.slug }, locale })),
+      ),
     ),
     fallback: false,
   };
 };
-export const getStaticProps = (context: GetStaticPropsContext) => {
+export const getStaticProps = async (context: GetStaticPropsContext) => {
   const year = context.params?.["year"];
   const slug = context.params?.["slug"];
   if (typeof year !== "string" || typeof slug !== "string") throw new Error("Missing params");
-  return { props: { site: getConference(year), keynote: loadKeynote(year, slug) } };
+  return {
+    props: {
+      ...(await serverSideTranslations(context.locale ?? "en", ["common"], nextI18NextConfig)),
+      site: getConference(year),
+      keynote: loadKeynote(year, slug),
+    },
+  };
 };
 const KeynotePage = ({ site, keynote }: Props) => {
   return (

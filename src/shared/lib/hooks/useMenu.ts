@@ -1,5 +1,6 @@
 import { trackIcons } from "@shared/utils";
 import { useConference } from "@ui/ConferenceContext";
+import { useTranslation } from "next-i18next/pages";
 import { faCalendarAlt, faStar } from "@fortawesome/free-regular-svg-icons";
 import {
   faCalendarDay,
@@ -11,63 +12,59 @@ import {
 
 export const useMenu = () => {
   const { year, tracks } = useConference();
+  const { t } = useTranslation("common");
   return {
     conference: [
-      {
-        path: `/${year}#about`,
-        icon: faInfo,
-        label: "About",
-        comment: "Learn more about our conference",
-      },
+      { path: `/${year}#about`, icon: faInfo, label: t("nav.about"), comment: t("comments.about") },
       {
         path: `/${year}#keynotes`,
         icon: faStar,
-        label: "Keynote Speakers",
-        comment: "Read about our keynote speakers",
+        label: t("nav.keynotes"),
+        comment: t("comments.keynotes"),
       },
       {
         path: `/${year}#timeline`,
         icon: faCalendarDay,
-        label: "Timeline",
-        comment: "Submission deadlines, conference dates and other important dates",
+        label: t("nav.timeline"),
+        comment: t("comments.timeline"),
       },
       {
         path: `/${year}#venue`,
         icon: faLocationArrow,
-        label: "Venue",
-        comment: "Conference venue",
+        label: t("nav.venue"),
+        comment: t("comments.venue"),
       },
       {
         path: `/${year}#fees`,
         icon: faCoins,
-        label: "Registration & Fees",
-        comment: "Registration fees and discounts for participants",
+        label: t("nav.fees"),
+        comment: t("comments.fees"),
       },
       {
         path: `/${year}#committee`,
         icon: faUserFriends,
-        label: "Organizers & Sponsors",
-        comment: "Organizing and technical program committees",
+        label: t("nav.committee"),
+        comment: t("comments.committee"),
       },
     ],
     program: [
       {
         path: `/${year}/program`,
         icon: faCalendarAlt,
-        label: "Conference Schedule",
-        comment: `General schedule of DCCN'${year} conference`,
+        label: t("nav.schedule"),
+        comment: t("comments.schedule", { year }),
       },
       {
         path: `/${year}/program#plenary`,
         icon: faStar,
-        label: "Plenary session",
-        comment: "Keynote speakers and presentations",
+        label: t("nav.plenary"),
+        comment: t("comments.plenary"),
       },
       ...tracks.map((track) => ({
         path: `/${year}/program#${track.slug}`,
         icon: trackIcons[track.icon],
-        label: `Track ${track.letter}: ${track.name}`,
-        comment: `Room ${String(track.room)}`,
+        label: t("program.track", { letter: track.letter, name: track.name }),
+        comment: t("program.room", { room: String(track.room) }),
       })),
     ],
   };

@@ -3,20 +3,30 @@ import { getConference } from "@shared/lib/data";
 import type { GetStaticPropsContext } from "next";
 import { getYearsWithPage } from "@shared/lib/data";
 import { Layout } from "@ui/Layout";
+import nextI18NextConfig from "../../shared/types/next-i18next.config.mjs";
+import { serverSideTranslations } from "next-i18next/pages/serverSideTranslations";
 import { Typography } from "@shared/ui/Typography";
 
-type Props = ReturnType<typeof getStaticProps>["props"];
+type Props = Awaited<ReturnType<typeof getStaticProps>>["props"];
 
 export const getStaticPaths = () => {
   return {
-    paths: getYearsWithPage("authors").map((year) => ({ params: { year } })),
+    paths: nextI18NextConfig.i18n.locales.flatMap((locale) =>
+      getYearsWithPage("authors").map((year) => ({ params: { year }, locale })),
+    ),
     fallback: false,
   };
 };
-export const getStaticProps = (context: GetStaticPropsContext) => {
+
+export const getStaticProps = async (context: GetStaticPropsContext) => {
   const year = context.params?.["year"];
   if (typeof year !== "string") throw new Error("Missing year");
-  return { props: { site: getConference(year) } };
+  return {
+    props: {
+      ...(await serverSideTranslations(context.locale ?? "en", ["common"], nextI18NextConfig)),
+      site: getConference(year),
+    },
+  };
 };
 
 const AuthorsPage = ({ site }: Props) => {

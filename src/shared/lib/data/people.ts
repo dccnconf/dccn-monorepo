@@ -11,9 +11,11 @@ import {
 
 export type { KeynoteSpeaker, Speaker } from "../schema";
 
-export const getSpeakers = (year: string) => load(year, "speakers.json", z.array(keynoteSpeakerSchema));
+export const getSpeakers = (year: string) =>
+  load(year, "speakers.json", z.array(keynoteSpeakerSchema));
 
-const getOrganizations = (year: string) => load(year, "organizations.json", z.array(organizationSchema));
+const getOrganizations = (year: string) =>
+  load(year, "organizations.json", z.array(organizationSchema));
 
 export const getOpeningChairs = (year: string) => {
   const organizations = getOrganizations(year);

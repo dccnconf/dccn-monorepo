@@ -3,10 +3,11 @@ import { test } from "node:test";
 import { existsSync, readFileSync } from "node:fs";
 
 const root = "/2026";
+const localeDir = "en";
 const pages = new Map();
 const readPage = (route) => {
   if (!pages.has(route)) {
-    const file = `.next/server/pages${route}.html`;
+    const file = `.next/server/pages/${localeDir}${route}.html`;
     assert.ok(existsSync(file), `Missing ${route}. Run npm run build before testing.`);
     pages.set(route, readFileSync(file, "utf8"));
   }
@@ -37,7 +38,11 @@ test(`2026 conference, speakers and scheduled papers`, () => {
 test(`2026 local links, anchors and assets`, () => {
   const routes = Object.keys(
     JSON.parse(readFileSync(".next/prerender-manifest.json", "utf8")).routes,
-  ).filter((route) => route === root || route.startsWith(`${root}/`));
+  )
+    .map((route) =>
+      route.startsWith(`/${localeDir}`) ? route.slice(`/${localeDir}`.length) : route,
+    )
+    .filter((route) => route === root || route.startsWith(`${root}/`));
   assert.ok(routes.length > 0);
   const base = "https://archive.invalid";
   for (const route of routes) {

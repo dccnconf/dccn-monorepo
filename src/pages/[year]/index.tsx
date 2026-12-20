@@ -10,25 +10,35 @@ import { Hero } from "@ui/Hero";
 import { KeynoteSpeakers } from "@ui/KeynoteSpeakers";
 import { Layout } from "@ui/Layout";
 import { Link } from "@shared/ui/Link";
+import nextI18NextConfig from "../../shared/types/next-i18next.config.mjs";
+import { serverSideTranslations } from "next-i18next/pages/serverSideTranslations";
 import { SponsorsImageGallery } from "@ui/SponsorsImageGallery";
 import { Timeline } from "@ui/Timeline";
 import { TpcMembersList } from "@ui/TpcMembersList";
 import { Typography } from "@shared/ui/Typography";
 import { Venue } from "@ui/Venue";
 
-type Props = ReturnType<typeof getStaticProps>["props"];
+type Props = Awaited<ReturnType<typeof getStaticProps>>["props"];
 
 export const getStaticPaths = () => {
   return {
-    paths: getYearsWithPage("index").map((year) => ({ params: { year } })),
+    paths: nextI18NextConfig.i18n.locales.flatMap((locale) =>
+      getYearsWithPage("index").map((year) => ({ params: { year }, locale })),
+    ),
     fallback: false,
   };
 };
 
-export const getStaticProps = (context: GetStaticPropsContext) => {
+export const getStaticProps = async (context: GetStaticPropsContext) => {
   const year = context.params?.["year"];
   if (typeof year !== "string") throw new Error("Missing year");
-  return { props: { site: getConference(year), ...getHome(year) } };
+  return {
+    props: {
+      ...(await serverSideTranslations(context.locale ?? "en", ["common"], nextI18NextConfig)),
+      site: getConference(year),
+      ...getHome(year),
+    },
+  };
 };
 
 const Home = ({

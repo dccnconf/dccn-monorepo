@@ -3,27 +3,38 @@ import { getConference } from "@shared/lib/data";
 import type { GetStaticPropsContext } from "next";
 import { getYearsWithPage } from "@shared/lib/data";
 import { Layout } from "@ui/Layout";
+import nextI18NextConfig from "../../shared/types/next-i18next.config.mjs";
 import { ProgramOverview } from "@ui/ProgramOverview";
 import { ProgramPlenary } from "@ui/ProgramPlenary";
+import { serverSideTranslations } from "next-i18next/pages/serverSideTranslations";
 import { TrackProgram } from "@ui/TrackProgram";
 import { Typography } from "@shared/ui/Typography";
 import { colors, date } from "@shared/utils";
 import { getPlenaries, getProgram } from "@shared/lib/data";
 
-type Props = ReturnType<typeof getStaticProps>["props"];
+type Props = Awaited<ReturnType<typeof getStaticProps>>["props"];
 
 export const getStaticPaths = () => {
   return {
-    paths: getYearsWithPage("program").map((year) => ({ params: { year } })),
+    paths: nextI18NextConfig.i18n.locales.flatMap((locale) =>
+      getYearsWithPage("program").map((year) => ({ params: { year }, locale })),
+    ),
     fallback: false,
   };
 };
 
-export const getStaticProps = (context: GetStaticPropsContext) => {
+export const getStaticProps = async (context: GetStaticPropsContext) => {
   const year = context.params?.["year"];
   if (typeof year !== "string") throw new Error("Missing year");
   const site = getConference(year);
-  return { props: { site, program: getProgram(site), plenaries: getPlenaries(year) } };
+  return {
+    props: {
+      ...(await serverSideTranslations(context.locale ?? "en", ["common"], nextI18NextConfig)),
+      site,
+      program: getProgram(site),
+      plenaries: getPlenaries(year),
+    },
+  };
 };
 
 const ProgramPage = ({ site, program, plenaries }: Props) => {

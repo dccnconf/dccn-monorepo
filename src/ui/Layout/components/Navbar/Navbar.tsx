@@ -7,46 +7,58 @@ import type { Section } from "../Layout/Layout";
 import { Typography } from "@shared/ui/Typography";
 import { useConference } from "@ui/ConferenceContext";
 import { useMenu } from "@shared/lib/hooks";
+import { useTranslation } from "next-i18next/pages";
 import { faBars, faChevronDown, faXmark } from "@fortawesome/free-solid-svg-icons";
 import { useEffect, useRef, useState } from "react";
 
 type Props = { active: Section };
 
 type Menu = "conference" | "program";
+
 export const Navbar = ({ active }: Props) => {
   const site = useConference();
   const navigation = useMenu();
+  const { t } = useTranslation("common");
+ 
   const [open, setOpen] = useState<Menu | "mobile" | null>(null);
+  
   const container = useRef<HTMLDivElement>(null);
-  const close = () => {
-    setOpen(null);
-  };
+  
+  const close = () => { setOpen(null); };
+  
   useEffect(() => {
     if (!open) return;
+    
     const outside = (event: PointerEvent) => {
       if (event.target instanceof Node && !container.current?.contains(event.target)) close();
     };
+    
     const escape = (event: KeyboardEvent) => {
       if (event.key === "Escape") close();
     };
+    
     document.addEventListener("pointerdown", outside);
     document.addEventListener("keydown", escape);
+    
     return () => {
       document.removeEventListener("pointerdown", outside);
       document.removeEventListener("keydown", escape);
     };
   }, [open]);
+  
   const brand = (
     <Link href={`/${site.year}`} onClick={close} className="font-bold">
       DCCN'{site.year}
     </Link>
   );
+  
   const style = (section: Section) => {
     return clsx(
       "text-base leading-6 font-medium hover:text-gray-900 transition duration-150",
       active === section ? "text-gray-900" : "text-gray-500",
     );
   };
+  
   const items = (menu: Menu) => {
     return navigation[menu].map((item) => (
       <Link
@@ -65,6 +77,7 @@ export const Navbar = ({ active }: Props) => {
       </Link>
     ));
   };
+  
   const dropdown = (menu: Menu, label: string) => {
     return (
       <div className="relative">
@@ -93,7 +106,7 @@ export const Navbar = ({ active }: Props) => {
                 className="block bg-gray-200 py-5 px-8 font-medium"
               >
                 <FontAwesomeIcon icon={faEnvelope} className="text-indigo-600 mr-3" />
-                Contact Us
+                {t("nav.contact")}
               </Link>
             )}
           </div>
@@ -101,6 +114,7 @@ export const Navbar = ({ active }: Props) => {
       </div>
     );
   };
+  
   return (
     <div ref={container} className="relative bg-white mx-auto px-4 sm:px-6">
       <Flex
@@ -121,13 +135,13 @@ export const Navbar = ({ active }: Props) => {
           <FontAwesomeIcon icon={open === "mobile" ? faXmark : faBars} size="lg" />
         </button>
         <nav className="hidden md:flex space-x-10">
-          {dropdown("conference", "Conference")}
+          {dropdown("conference", t("nav.conference"))}
           <Link className={style("authors")} href={`/${site.year}/authors`} onClick={close}>
-            Authors
+            {t("nav.authors")}
           </Link>
-          {dropdown("program", "Program")}
+          {dropdown("program", t("nav.program"))}
           <Link className={style("support")} href={`/${site.year}/support`} onClick={close}>
-            Support
+            {t("nav.support")}
           </Link>
         </nav>
         <div className="hidden md:flex md:flex-1 lg:w-0" />
@@ -139,16 +153,16 @@ export const Navbar = ({ active }: Props) => {
           )}
           <div className="border-t pt-5 grid gap-4 font-medium">
             <Link href={`/${site.year}`} onClick={close}>
-              Conference
+              {t("nav.conference")}
             </Link>
             <Link href={`/${site.year}/authors`} onClick={close}>
-              Authors
+              {t("nav.authors")}
             </Link>
             <Link href={`/${site.year}/program`} onClick={close}>
-              Program
+              {t("nav.program")}
             </Link>
             <Link href={`/${site.year}/support`} onClick={close}>
-              Contact Us
+              {t("nav.contact")}
             </Link>
           </div>
         </nav>

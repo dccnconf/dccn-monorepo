@@ -5,26 +5,36 @@ import type { GetStaticPropsContext } from "next";
 import { getYearsWithPage } from "@shared/lib/data";
 import { Layout } from "@ui/Layout";
 import { Link } from "@shared/ui/Link";
+import nextI18NextConfig from "../../../shared/types/next-i18next.config.mjs";
+import { serverSideTranslations } from "next-i18next/pages/serverSideTranslations";
 import { Typography } from "@shared/ui/Typography";
 import { date, time } from "@shared/utils";
 import { getPaperDetail, getPaperIds } from "@shared/lib/data";
 
-type Props = ReturnType<typeof getStaticProps>["props"];
+type Props = Awaited<ReturnType<typeof getStaticProps>>["props"];
 
 export const getStaticPaths = () => {
   return {
-    paths: getYearsWithPage("papers").flatMap((year) =>
-      getPaperIds(year).map((id) => ({ params: { year, id } })),
+    paths: nextI18NextConfig.i18n.locales.flatMap((locale) =>
+      getYearsWithPage("papers").flatMap((year) =>
+        getPaperIds(year).map((id) => ({ params: { year, id }, locale })),
+      ),
     ),
     fallback: false,
   };
 };
-export const getStaticProps = (context: GetStaticPropsContext) => {
+export const getStaticProps = async (context: GetStaticPropsContext) => {
   const year = context.params?.["year"];
   const id = context.params?.["id"];
   if (typeof year !== "string" || typeof id !== "string") throw new Error("Missing params");
   const site = getConference(year);
-  return { props: { site, ...getPaperDetail(site, Number(id)) } };
+  return {
+    props: {
+      ...(await serverSideTranslations(context.locale ?? "en", ["common"], nextI18NextConfig)),
+      site,
+      ...getPaperDetail(site, Number(id)),
+    },
+  };
 };
 const PaperPage = ({ site, paper, session, track, start, duration }: Props) => {
   const program = `/${site.year}/program`;

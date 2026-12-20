@@ -1,0 +1,34 @@
+{
+  "nav": {
+    "conference": "Conference",
+    "authors": "Authors",
+    "program": "Program",
+    "support": "Support",
+    "contact": "Contact Us",
+    "about": "About",
+    "keynotes": "Keynote Speakers",
+    "timeline": "Timeline",
+    "venue": "Venue",
+    "fees": "Registration & Fees",
+    "committee": "Organizers & Sponsors",
+    "schedule": "Conference Schedule",
+    "plenary": "Plenary session"
+  },
+  "comments": {
+    "about": "Learn more about our conference",
+    "keynotes": "Read about our keynote speakers",
+    "timeline": "Submission deadlines, conference dates and other important dates",
+    "venue": "Conference venue",
+    "fees": "Registration fees and discounts for participants",
+    "committee": "Organizing and technical program committees",
+    "schedule": "General schedule of DCCN'{{year}} conference",
+    "plenary": "Keynote speakers and presentations"
+  },
+  "program": {
+    "track": "Track {{letter}}: {{name}}",
+    "room": "Room {{room}}"
+  },
+  "footer": {
+    "allRights": "All rights reserved"
+  }
+}

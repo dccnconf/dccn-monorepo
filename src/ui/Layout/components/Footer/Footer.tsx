@@ -2,17 +2,19 @@ import { Flex } from "@shared/ui/Flex";
 import { Link } from "@shared/ui/Link";
 import { useConference } from "@ui/ConferenceContext";
 import { useMenu } from "@shared/lib/hooks";
+import { useTranslation } from "next-i18next/pages";
 
 export const Footer = () => {
   const site = useConference();
 
   const { conference, program } = useMenu();
+  const { t } = useTranslation("common");
 
   const groups = [
-    { label: "Conference", href: `/${site.year}`, items: conference },
-    { label: "Authors", href: `/${site.year}/authors`, items: [] },
-    { label: "Program", href: `/${site.year}/program`, items: program },
-    { label: "Support", href: `/${site.year}/support`, items: [] },
+    { label: t("nav.conference"), href: `/${site.year}`, items: conference },
+    { label: t("nav.authors"), href: `/${site.year}/authors`, items: [] },
+    { label: t("nav.program"), href: `/${site.year}/program`, items: program },
+    { label: t("nav.support"), href: `/${site.year}/support`, items: [] },
   ];
 
   return (
@@ -27,7 +29,7 @@ export const Footer = () => {
             />
             DCCN'{site.year}
           </Link>
-          <div className="text-xs font-medium">All rights reserved</div>
+          <div className="text-xs font-medium">{t("footer.allRights")}</div>
         </div>
         <nav className="grid sm:grid-cols-4 gap-8 lg:gap-12 order-1 md:order-2">
           {groups.map((group) => (
