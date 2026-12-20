@@ -27,7 +27,7 @@ export default defineConfig(
     languageOptions: { globals: globals.node },
   },
   {
-    files: ["src/**/*.{ts,tsx}", "shared/**/*.{ts,tsx}"],
+    files: ["src/**/*.{ts,tsx}"],
     extends: [js.configs.recommended, tseslint.configs.strictTypeChecked],
     languageOptions: {
       globals: { ...globals.node, ...globals.browser },
@@ -48,7 +48,7 @@ export default defineConfig(
   },
   prettier,
   {
-    files: ["src/**/*.tsx", "shared/**/*.tsx"],
+    files: ["src/**/*.tsx"],
     plugins: { react },
     settings: { react: { version: "detect" } },
     rules: { "react/no-multi-comp": "error" },

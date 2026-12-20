@@ -42,7 +42,7 @@ src/ui/             Блоки сайта и навигация
 src/shared/ui/      UI kit приложения, включая Typography
 src/shared/lib/data/   Чтение и проверка данных, подготовка расписания и дат
 src/shared/lib/schema/ Zod-схемы данных
-shared/utils/       Форматирование дат, иконок и цветов
+src/shared/lib/utils/   Форматирование дат, иконок и цветов
 src/shared/styles/  Общие стили Tailwind
 data/site.json       Список лет: настройки, страницы, навигация
 data/<год>/          Материалы конференции в JSON и Markdown
