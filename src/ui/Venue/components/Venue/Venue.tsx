@@ -19,7 +19,7 @@ export const Venue = () => {
           {venue.description}
         </Typography>
         <Typography variant="body" className="md:mx-auto text-gray-700 mt-4 font-bold">
-          {t("venue.addressLabel")}
+          {t("venue.address.label")}
         </Typography>
         <Typography variant="body" className="md:mx-auto text-gray-700 italic">
           <Link isExternal variant="indigo" href={venue.url} target="_blank">
@@ -29,7 +29,7 @@ export const Venue = () => {
         </Typography>
         <Typography variant="body" className="md:mx-auto text-gray-700 mt-4 font-bold">
           <Link isExternal variant="indigo" href={venue.map} target="_blank">
-            {t("venue.mapLabel")}
+            {t("venue.map.label")}
           </Link>
         </Typography>
       </div>

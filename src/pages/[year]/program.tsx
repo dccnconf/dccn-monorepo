@@ -59,7 +59,7 @@ const ProgramPage = (props: Props) => {
         {plenaries.map((day) => (
           <div key={day.date} className="container mx-auto md:w-3/4 px-4 md:px-0">
             <Typography as="h2" variant="heading" className="text-4xl leading-tight">
-              {t("plenarySection")}
+              {t("plenary.title")}
             </Typography>
             <Typography
               as="h3"
@@ -81,7 +81,7 @@ const ProgramPage = (props: Props) => {
         <section className={clsx("pt-4 pb-12", colors(track).bg)} id={track.slug} key={track.slug}>
           <div className="container mx-auto md:w-3/4 px-4 md:px-8 my-12">
             <Typography as="h2" variant="heading" className="text-4xl leading-tight">
-              {t("trackLabel", { letter: track.letter })}
+              {t("track.label", { letter: track.letter })}
             </Typography>
             <Typography
               as="h3"
@@ -93,7 +93,7 @@ const ProgramPage = (props: Props) => {
               as="h4"
               className="text-xl font-bold text-center leading-tight mt-0 text-gray-500"
             >
-              {t("room", { room: track.room })}
+              {t("track.room", { room: track.room })}
             </Typography>
             <TrackProgram
               track={track}

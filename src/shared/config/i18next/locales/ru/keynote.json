@@ -1,6 +1,6 @@
 {
   "title": "Пленарный доклад",
   "label": "Пленарный доклад",
-  "aboutSpeaker": "О докладчике",
-  "presentation": "Презентация"
+  "speaker": { "title": "О докладчике" },
+  "presentation": { "label": "Презентация" }
 }

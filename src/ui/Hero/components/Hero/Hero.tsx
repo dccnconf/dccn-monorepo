@@ -18,7 +18,7 @@ export const Hero = () => {
     >
       <div className="min-w-0 break-words sm:text-center lg:text-left lg:w-3/4">
         <Typography className="mt-3 text-lg text-gray-500 sm:mt-5 sm:text-lg sm:max-w-xl sm:mx-auto md:mt-5 md:text-2xl lg:mx-0">
-          {t("hero.welcome", { edition: site.edition })}
+          {t("hero.intro", { edition: site.edition })}
         </Typography>
 
         <Typography
@@ -49,7 +49,7 @@ export const Hero = () => {
               className="w-full flex items-center justify-center px-8 py-3 border border-transparent text-base leading-6 font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-500 focus:outline-none focus:border-indigo-700 transition duration-150 ease-in-out md:py-4 md:text-lg md:px-12"
             >
               <FontAwesomeIcon icon={faVideo} size="lg" className="mr-2" />
-              {t("hero.watch")}
+              {t("hero.actions.watch.label")}
             </Link>
           </div>
         </div>
@@ -63,7 +63,7 @@ export const Hero = () => {
               className="w-full flex items-center justify-center px-8 py-3 border border-transparent text-base leading-6 font-medium rounded-md text-white bg-gray-500 hover:bg-gray-600 focus:outline-none transition duration-150 ease-in-out md:py-4 md:text-lg md:px-10"
             >
               <FontAwesomeIcon icon={faFilePdf} size="lg" className="mr-2" />
-              {t("hero.download")}
+              {t("hero.actions.download.label")}
             </Link>
           </div>
         </div>

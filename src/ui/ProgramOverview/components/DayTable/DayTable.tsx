@@ -33,17 +33,17 @@ export const DayTable = (props: Props) => {
       <table className="min-w-full divide-y divide-gray-200">
         <thead>
           <tr>
-            <th className="lg:w-1/12 th pl-2">{t("timeMs")}</th>
+            <th className="lg:w-1/12 th pl-2">{t("table.time")}</th>
             {parallel ? (
               tracks.map((track) => (
                 <th className="th text-center" key={track.slug}>
                   <span className="block lg:hidden">
-                    {t("trackLabel", { letter: track.letter })}
+                    {t("track.label", { letter: track.letter })}
                   </span>
                   <span className="hidden lg:block">
-                    {t("trackName", { letter: track.letter, name: track.name })}
+                    {t("track.name", { letter: track.letter, name: track.name })}
                   </span>
-                  <span className="hidden lg:block">({t("room", { room: track.room })})</span>
+                  <span className="hidden lg:block">({t("track.room", { room: track.room })})</span>
                 </th>
               ))
             ) : (
@@ -77,7 +77,7 @@ export const DayTable = (props: Props) => {
                             className={clsx("mx-2", colors(track).text)}
                           />
                           <Link variant="text" isExternal href={`#${session.slug}`}>
-                            {t("sessionLabel", { label: session.label })}
+                            {t("table.session", { label: session.label })}
                           </Link>
                         </Flex>
                       )}

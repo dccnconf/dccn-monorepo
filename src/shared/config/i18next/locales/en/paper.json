@@ -1,6 +1,6 @@
 {
   "title": "Paper #{{id}}",
-  "program": "Program",
-  "track": "Track {{letter}}",
-  "keynoteAbstract": "Keynote abstract"
+  "program": { "label": "Program" },
+  "track": { "label": "Track {{letter}}" },
+  "keynoteAbstract": { "label": "Keynote abstract" }
 }

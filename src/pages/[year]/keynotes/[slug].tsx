@@ -89,7 +89,7 @@ const KeynotePage = (props: Props) => {
           {keynote.speaker.presentation ? (
             <Link variant="text" isExternal href={keynote.speaker.presentation} target="_blank">
               <FontAwesomeIcon icon={faFilePdf} size="lg" className="mr-2 text-purple-500" />
-              {t("presentation")}
+              {t("presentation.label")}
             </Link>
           ) : null}
         </article>
@@ -99,7 +99,7 @@ const KeynotePage = (props: Props) => {
               as="h3"
               className="text-2xl md:text-4xl font-extrabold text-center lg:text-center"
             >
-              {t("aboutSpeaker")}
+              {t("speaker.title")}
             </Typography>
             <div className="flex-grow w-full mt-12">
               <KeynoteSpeakerCard speaker={keynote.speaker} enableLink={false} />

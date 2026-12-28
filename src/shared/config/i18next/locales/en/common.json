@@ -1,34 +1,39 @@
 {
   "nav": {
-    "conference": "Conference",
-    "authors": "Authors",
-    "program": "Program",
-    "support": "Support",
-    "contact": "Contact Us",
-    "about": "About",
-    "keynotes": "Keynote Speakers",
-    "timeline": "Timeline",
-    "venue": "Venue",
-    "fees": "Registration & Fees",
-    "committee": "Organizers & Sponsors",
-    "schedule": "Conference Schedule",
-    "plenary": "Plenary session"
-  },
-  "comments": {
-    "about": "Learn more about our conference",
-    "keynotes": "Read about our keynote speakers",
-    "timeline": "Submission deadlines, conference dates and other important dates",
-    "venue": "Conference venue",
-    "fees": "Registration fees and discounts for participants",
-    "committee": "Organizing and technical program committees",
-    "schedule": "General schedule of DCCN'{{year}} conference",
-    "plenary": "Keynote speakers and presentations"
+    "conference": { "label": "Conference" },
+    "authors": { "label": "Authors" },
+    "program": { "label": "Program" },
+    "support": { "label": "Support" },
+    "contact": { "label": "Contact Us" },
+    "about": { "label": "About", "hint": "Learn more about our conference" },
+    "keynotes": { "label": "Keynote Speakers", "hint": "Read about our keynote speakers" },
+    "timeline": {
+      "label": "Timeline",
+      "hint": "Submission deadlines, conference dates and other important dates"
+    },
+    "venue": { "label": "Venue", "hint": "Conference venue" },
+    "fees": {
+      "label": "Registration & Fees",
+      "hint": "Registration fees and discounts for participants"
+    },
+    "committee": {
+      "label": "Organizers & Sponsors",
+      "hint": "Organizing and technical program committees"
+    },
+    "schedule": {
+      "label": "Conference Schedule",
+      "hint": "General schedule of DCCN'{{year}} conference"
+    },
+    "plenary": {
+      "label": "Plenary session",
+      "hint": "Keynote speakers and presentations"
+    }
   },
   "tracks": {
     "label": "Track {{letter}}: {{name}}",
-    "room": "Room {{room}}"
+    "hint": "Room {{room}}"
   },
   "footer": {
-    "allRights": "All rights reserved"
+    "allRights": { "label": "All rights reserved" }
   }
 }

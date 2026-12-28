@@ -17,7 +17,7 @@ export const FeeTableRow = (props: Props) => {
         {regular.amount} {regular.currency}{" "}
         {regular.vat && (
           <div className="font-normal">
-            {t("fees.inclVat", {
+            {t("fees.inclVat.label", {
               rate: regular.vat.rate,
               amount: regular.vat.amount,
               currency: regular.currency,
@@ -34,7 +34,7 @@ export const FeeTableRow = (props: Props) => {
         </div>
         {ieee.vat && (
           <div className="text-sm text-green-500 font-bold">
-            {t("fees.inclVat", {
+            {t("fees.inclVat.label", {
               rate: ieee.vat.rate,
               amount: ieee.vat.amount,
               currency: ieee.currency,

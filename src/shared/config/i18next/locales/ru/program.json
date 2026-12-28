@@ -1,21 +1,33 @@
 {
   "title": "Расписание",
   "heading": "Расписание конференции",
-  "usefulLinks": "Возможно, вам будут полезны эти ссылки:",
-  "fullProgramPdf": "полная программа конференции в формате PDF",
-  "updatedOn": "обновлено {{date}}",
-  "overviewPdf": "схема сетки расписания в формате PDF",
-  "plenarySessionProgram": "Программа пленарного заседания",
-  "plenarySection": "Пленарное заседание",
-  "trackLabel": "Трек {{letter}}",
-  "trackName": "Трек {{letter}}: {{name}}",
-  "room": "Аудитория {{room}}",
-  "timeMs": "Время (МСК)",
-  "sessionLabel": "Заседание {{label}}",
-  "sessionTitle": "Заседание {{name}} (аудитория {{room}})",
-  "chairs": "Председатели:",
-  "backToTop": "Наверх",
-  "msk": "МСК",
-  "and": "и",
-  "guide": "Как использовать MTS Link"
+  "links": {
+    "intro": "Возможно, вам будут полезны эти ссылки:"
+  },
+  "downloads": {
+    "fullProgram": "полная программа конференции в формате PDF",
+    "updatedOn": "обновлено {{date}}",
+    "overview": "схема сетки расписания в формате PDF"
+  },
+  "plenary": {
+    "title": "Пленарное заседание",
+    "link": "Программа пленарного заседания"
+  },
+  "track": {
+    "label": "Трек {{letter}}",
+    "name": "Трек {{letter}}: {{name}}",
+    "room": "Аудитория {{room}}"
+  },
+  "table": {
+    "time": "Время (МСК)",
+    "session": "Заседание {{label}}"
+  },
+  "session": {
+    "title": "Заседание {{name}} (аудитория {{room}})",
+    "chairs": "Председатели:",
+    "msk": "МСК",
+    "backToTop": "Наверх",
+    "and": "и"
+  },
+  "guide": { "label": "Как использовать MTS Link" }
 }

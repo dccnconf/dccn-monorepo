@@ -18,9 +18,9 @@ export const Fees = (props: Props) => {
     fees,
     className = "",
     intro = t("fees.intro"),
-    noRefund = t("fees.noRefund"),
-    waived = t("fees.waived"),
-    vatNote = t("fees.vatNote"),
+    noRefund = t("fees.noRefund.note"),
+    waived = t("fees.waived.description"),
+    vatNote = t("fees.vat.note"),
   } = props;
 
   return (

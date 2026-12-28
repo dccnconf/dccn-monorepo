@@ -52,11 +52,11 @@ const PaperPage = (props: Props) => {
       <article className="container mx-auto md:w-2/3 py-12 px-4 break-words">
         <nav aria-label="Breadcrumbs" className="truncate text-sm sm:text-base max-w-sm mb-8">
           <Link variant="text" href={program}>
-            {t("program")}
+            {t("program.label")}
           </Link>
           <span className="mx-2">/</span>
           <Link variant="text" href={`${program}#${track.slug}`}>
-            {t("track", { letter: track.letter })}
+            {t("track.label", { letter: track.letter })}
           </Link>
           <span className="mx-2">/</span>
           <Link variant="text" href={`${program}#${session}`}>
@@ -83,7 +83,7 @@ const PaperPage = (props: Props) => {
           {paper.abstract}
           {paper.type === "plenary" && paper.slug && (
             <Link variant="text" href={`/${site.year}/keynotes/${paper.slug}`}>
-              {t("keynoteAbstract")}
+              {t("keynoteAbstract.label")}
             </Link>
           )}
         </div>

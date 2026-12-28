@@ -1,21 +1,33 @@
 {
   "title": "Schedule",
   "heading": "Conference Schedule",
-  "usefulLinks": "You may find these links useful:",
-  "fullProgramPdf": "full conference program in PDF format",
-  "updatedOn": "updated on {{date}}",
-  "overviewPdf": "top view of the schedule grid in PDF format",
-  "plenarySessionProgram": "Plenary session program",
-  "plenarySection": "Plenary Session",
-  "trackLabel": "Track {{letter}}",
-  "trackName": "Track {{letter}}: {{name}}",
-  "room": "Room {{room}}",
-  "timeMs": "Time (MSK)",
-  "sessionLabel": "Session {{label}}",
-  "sessionTitle": "Session {{name}} (Room {{room}})",
-  "chairs": "Chairs:",
-  "backToTop": "Back to top",
-  "msk": "MSK",
-  "and": "and",
-  "guide": "How to use MTS Link"
+  "links": {
+    "intro": "You may find these links useful:"
+  },
+  "downloads": {
+    "fullProgram": "full conference program in PDF format",
+    "updatedOn": "updated on {{date}}",
+    "overview": "top view of the schedule grid in PDF format"
+  },
+  "plenary": {
+    "title": "Plenary Session",
+    "link": "Plenary session program"
+  },
+  "track": {
+    "label": "Track {{letter}}",
+    "name": "Track {{letter}}: {{name}}",
+    "room": "Room {{room}}"
+  },
+  "table": {
+    "time": "Time (MSK)",
+    "session": "Session {{label}}"
+  },
+  "session": {
+    "title": "Session {{name}} (Room {{room}})",
+    "chairs": "Chairs:",
+    "msk": "MSK",
+    "backToTop": "Back to top",
+    "and": "and"
+  },
+  "guide": { "label": "How to use MTS Link" }
 }

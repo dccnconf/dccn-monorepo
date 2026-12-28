@@ -16,56 +16,61 @@ export const useMenu = () => {
 
   return {
     conference: [
-      { path: `/${year}#about`, icon: faInfo, label: t("nav.about"), comment: t("comments.about") },
+      {
+        path: `/${year}#about`,
+        icon: faInfo,
+        label: t("nav.about.label"),
+        comment: t("nav.about.hint"),
+      },
       {
         path: `/${year}#keynotes`,
         icon: faStar,
-        label: t("nav.keynotes"),
-        comment: t("comments.keynotes"),
+        label: t("nav.keynotes.label"),
+        comment: t("nav.keynotes.hint"),
       },
       {
         path: `/${year}#timeline`,
         icon: faCalendarDay,
-        label: t("nav.timeline"),
-        comment: t("comments.timeline"),
+        label: t("nav.timeline.label"),
+        comment: t("nav.timeline.hint"),
       },
       {
         path: `/${year}#venue`,
         icon: faLocationArrow,
-        label: t("nav.venue"),
-        comment: t("comments.venue"),
+        label: t("nav.venue.label"),
+        comment: t("nav.venue.hint"),
       },
       {
         path: `/${year}#fees`,
         icon: faCoins,
-        label: t("nav.fees"),
-        comment: t("comments.fees"),
+        label: t("nav.fees.label"),
+        comment: t("nav.fees.hint"),
       },
       {
         path: `/${year}#committee`,
         icon: faUserFriends,
-        label: t("nav.committee"),
-        comment: t("comments.committee"),
+        label: t("nav.committee.label"),
+        comment: t("nav.committee.hint"),
       },
     ],
     program: [
       {
         path: `/${year}/program`,
         icon: faCalendarAlt,
-        label: t("nav.schedule"),
-        comment: t("comments.schedule", { year }),
+        label: t("nav.schedule.label"),
+        comment: t("nav.schedule.hint", { year }),
       },
       {
         path: `/${year}/program#plenary`,
         icon: faStar,
-        label: t("nav.plenary"),
-        comment: t("comments.plenary"),
+        label: t("nav.plenary.label"),
+        comment: t("nav.plenary.hint"),
       },
       ...tracks.map((track) => ({
         path: `/${year}/program#${track.slug}`,
         icon: trackIcons[track.icon],
         label: t("tracks.label", { letter: track.letter, name: track.name }),
-        comment: t("tracks.room", { room: String(track.room) }),
+        comment: t("tracks.hint", { room: String(track.room) }),
       })),
     ],
   };

@@ -22,7 +22,7 @@ export const ProgramOverview = (props: Props) => {
     <div className="mt-8">
       <div className="border-b-2 pb-8">
         <Typography variant="body" className="mb-4 text-gray-700 leading-7">
-          {t("usefulLinks")}
+          {t("links.intro")}
         </Typography>
         <ul className="list-disc pl-4">
           {["program_overview", "program"].map((file) => (
@@ -41,10 +41,11 @@ export const ProgramOverview = (props: Props) => {
                 -{" "}
                 {file === "program" ? (
                   <>
-                    {t("fullProgramPdf")} <b>({t("updatedOn", { date: programUpdated })})</b>
+                    {t("downloads.fullProgram")}{" "}
+                    <b>({t("downloads.updatedOn", { date: programUpdated })})</b>
                   </>
                 ) : (
-                  t("overviewPdf")
+                  t("downloads.overview")
                 )}
               </span>
             </li>
@@ -52,7 +53,7 @@ export const ProgramOverview = (props: Props) => {
           <li>
             <Link variant="text" isExternal href="#plenary" className="text-lg leading-7">
               <FontAwesomeIcon icon={faStar} className="mr-2 text-yellow-500" />
-              {t("plenarySessionProgram")}
+              {t("plenary.link")}
             </Link>
           </li>
           {tracks.map((track) => (
@@ -62,7 +63,7 @@ export const ProgramOverview = (props: Props) => {
                   icon={trackIcons[track.icon]}
                   className={clsx("mr-2", colors(track).strong)}
                 />
-                {t("trackName", { letter: track.letter, name: track.name })}
+                {t("track.name", { letter: track.letter, name: track.name })}
               </Link>
             </li>
           ))}

@@ -23,7 +23,7 @@ export const MemberCard = (props: Props) => {
         <div className="self-start [overflow-wrap:anywhere]">
           {member.chair && (
             <div className="mt-3 text-sm text-indigo-500 font-bold">
-              {t("committee.generalChair")}
+              {t("chairRoles.general.label")}
             </div>
           )}
           <Typography as="h6" className="text-lg font-bold text-black">

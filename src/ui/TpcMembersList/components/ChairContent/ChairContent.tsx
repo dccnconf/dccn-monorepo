@@ -7,15 +7,15 @@ export const ChairContent = (props: Props) => {
   const { member } = props;
   const { t } = useTranslation("home");
   if (!member.chair) return null;
-  let sign = t("committee.generalChair");
+  let sign = t("chairRoles.general.label");
   if (member.chair.publicity) {
-    sign = t("committee.publicityChair");
+    sign = t("chairRoles.publicity.label");
   }
   if (member.chair.publication) {
-    sign = t("committee.publicationChair");
+    sign = t("chairRoles.publication.label");
   }
   if (member.chair.publicity && member.chair.publication) {
-    sign = t("committee.publicationPublicityChair");
+    sign = t("chairRoles.publicationPublicity.label");
   }
 
   return <div className="text-sm text-indigo-500 font-bold">{sign}</div>;

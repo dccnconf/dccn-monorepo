@@ -1,6 +1,6 @@
 {
   "title": "Keynote",
   "label": "Keynote",
-  "aboutSpeaker": "About the speaker",
-  "presentation": "Presentation"
+  "speaker": { "title": "About the speaker" },
+  "presentation": { "label": "Presentation" }
 }

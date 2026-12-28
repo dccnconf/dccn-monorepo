@@ -17,11 +17,11 @@ export const About = (props: Props) => {
   const {
     topics,
     description = t("about.description"),
-    languages = t("about.languages"),
-    proceedingsTitle = t("about.proceedingsTitle"),
-    proceedingsBody = t("about.proceedingsBody"),
-    topicsTitle = t("about.topicsTitle"),
-    topicsIntro = t("about.topicsIntro"),
+    languages = t("about.languages.description"),
+    proceedingsTitle = t("about.proceedings.title"),
+    proceedingsBody = t("about.proceedings.description"),
+    topicsTitle = t("about.topics.title"),
+    topicsIntro = t("about.topics.intro"),
   } = props;
 
   return (

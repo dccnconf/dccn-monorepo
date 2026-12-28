@@ -55,7 +55,7 @@ const SupportPage = (props: Props) => {
             variant="body"
             className="text-gray-800 text-center md:text-left px-4 md:px-0"
           >
-            {t("body")}
+            {t("description")}
             <br />
             <Link
               isExternal

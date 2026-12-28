@@ -19,7 +19,9 @@ export const FeesTable = (props: Props) => {
             <thead>
               <tr>
                 {FEE_TABLE_COLUMNS.map((key) => (
-                  <FeeTableColumnHeader key={key}>{t(`fees.columns.${key}`)}</FeeTableColumnHeader>
+                  <FeeTableColumnHeader key={key}>
+                    {t(`fees.columns.${key}.title`)}
+                  </FeeTableColumnHeader>
                 ))}
               </tr>
             </thead>

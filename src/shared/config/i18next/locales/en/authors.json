@@ -4,17 +4,27 @@
   "cfp": {
     "intro": "Authors are encouraged to submit their papers (4-6 pages) in Russian or English language via the online registration system",
     "introEnd": ". The accepted papers will be published in the Conference Proceedings volume (included into the Russian Science Citation Index).",
-    "templateRu": "Template in Russian",
-    "templateEn": "Template in English",
-    "overleafIntro": "For your convenience, we made available the DCCN templates in the scientific authoring platform Overleaf:",
-    "overleafRu": "Overleaf DCCN'{{year}} Submission Template (RUS)",
-    "overleafEn": "Overleaf DCCN'{{year}} Submission Template (ENG)",
-    "blindReview": "Please note, that peer review is double-blind. In order to provide the possibility of double-blind peer review, when first submitting the manuscripts the authors are asked to leave empty all fields that may identify the authors (names, emails, affiliations, grant support). In case a submission is not blinded, it will not move on to the review process.",
-    "springerTitle": "Springer proceedings",
-    "springerBody": "Traditionally, the revised selected submissions in English, recommended by the Program Committee, appear as a stand-alone volume of selected extended papers published by Springer in Lecture Notes in Computer Science and Communication in Computer and Information Science series (indexed in Scopus).",
-    "springerPrevious": "Previous Springer proceedings are available at",
-    "extendedIntro": "After a peer review and plagiarism check, authors of selected submissions will be invited to submit their extended papers (12-15 pages in Springer template). After a second round of review the accepted extended papers will be published by Springer (approval received).",
-    "springerTemplate": "Springer template",
-    "codeOfConduct": "Code of Conduct"
+    "templates": {
+      "ru": { "label": "Template in Russian" },
+      "en": { "label": "Template in English" },
+      "springer": { "label": "Springer template" }
+    },
+    "overleaf": {
+      "intro": "For your convenience, we made available the DCCN templates in the scientific authoring platform Overleaf:",
+      "ru": { "label": "Overleaf DCCN'{{year}} Submission Template (RUS)" },
+      "en": { "label": "Overleaf DCCN'{{year}} Submission Template (ENG)" }
+    },
+    "blindReview": {
+      "note": "Please note, that peer review is double-blind. In order to provide the possibility of double-blind peer review, when first submitting the manuscripts the authors are asked to leave empty all fields that may identify the authors (names, emails, affiliations, grant support). In case a submission is not blinded, it will not move on to the review process."
+    },
+    "springer": {
+      "title": "Springer proceedings",
+      "description": "Traditionally, the revised selected submissions in English, recommended by the Program Committee, appear as a stand-alone volume of selected extended papers published by Springer in Lecture Notes in Computer Science and Communication in Computer and Information Science series (indexed in Scopus).",
+      "previous": "Previous Springer proceedings are available at"
+    },
+    "extended": {
+      "intro": "After a peer review and plagiarism check, authors of selected submissions will be invited to submit their extended papers (12-15 pages in Springer template). After a second round of review the accepted extended papers will be published by Springer (approval received)."
+    },
+    "codeOfConduct": { "label": "Code of Conduct" }
   }
 }

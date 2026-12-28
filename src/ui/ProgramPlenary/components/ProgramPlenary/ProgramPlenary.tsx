@@ -61,7 +61,7 @@ export const ProgramPlenary = (props: Props) => {
                     <SpeakerSmallCard speaker={speaker} className="mt-2" />
                     {speaker.coauthor && (
                       <>
-                        <span className="hidden lg:block mt-2 mx-2">{t("and")}</span>
+                        <span className="hidden lg:block mt-2 mx-2">{t("session.and")}</span>
                         <SpeakerSmallCard speaker={speaker.coauthor} className="mt-2" />
                       </>
                     )}

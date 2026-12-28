@@ -1,6 +1,6 @@
 {
   "title": "Доклад #{{id}}",
-  "program": "Программа",
-  "track": "Трек {{letter}}",
-  "keynoteAbstract": "Аннотация пленарного доклада"
+  "program": { "label": "Программа" },
+  "track": { "label": "Трек {{letter}}" },
+  "keynoteAbstract": { "label": "Аннотация пленарного доклада" }
 }

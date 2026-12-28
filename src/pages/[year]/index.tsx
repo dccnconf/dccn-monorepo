@@ -59,7 +59,7 @@ const Home = (props: Props) => {
       <section id="about" className="pt-12 bg-gray-100">
         <div className="container mx-auto px-4 pb-12 xl:w-1/2">
           <Typography as="h2" variant="heading">
-            {t("sections.about")}
+            {t("about.title")}
           </Typography>
           <div className="py-12 text-gray-600">
             <About topics={topics} />
@@ -69,14 +69,14 @@ const Home = (props: Props) => {
       <section id="keynotes" className="mt-12">
         <div className="container mx-auto px-4 pb-12 lg:w-3/4">
           <Typography as="h2" variant="heading">
-            {t("sections.keynotes")}
+            {t("keynotes.title")}
           </Typography>
           <KeynoteSpeakers className="mt-12" speakers={speakers} />
         </div>
       </section>
       <section id="timeline" className="pt-12">
         <Typography as="h2" variant="heading">
-          {t("sections.timeline")}
+          {t("timeline.title")}
         </Typography>
         <div className="container mx-auto px-4 pb-12 lg:w-1/2">
           <Timeline deadlines={deadlines} today={today} />
@@ -84,7 +84,7 @@ const Home = (props: Props) => {
       </section>
       <section id="venue" className="pt-12">
         <Typography as="h2" variant="heading">
-          {t("sections.venue")}
+          {t("venue.title")}
         </Typography>
         <div className="container mx-auto px-4 pb-12 lg:w-1/2">
           <Venue />
@@ -92,7 +92,7 @@ const Home = (props: Props) => {
       </section>
       <section id="fees" className="pt-12 bg-purple-100">
         <Typography as="h2" variant="heading">
-          {t("sections.fees")}
+          {t("fees.title")}
         </Typography>
         <div className="container mx-auto px-4 pb-12 lg:w-1/2">
           <Fees className="mt-8" fees={fees} />
@@ -103,7 +103,7 @@ const Home = (props: Props) => {
               href={`/${site.year}/downloads/payment_details.pdf`}
               target="_blank"
             >
-              {t("fees.paymentDetails")}
+              {t("fees.payment.label")}
             </Link>
           </Typography>
         </div>
@@ -112,10 +112,10 @@ const Home = (props: Props) => {
         <div className="container mx-auto px-4 pb-12 lg:w-3/4">
           <div className="mb-16">
             <Typography as="h2" variant="heading">
-              {t("sections.organizers")}
+              {t("organizers.title")}
             </Typography>
             <Typography as="h3" variant="subheading" className="mt-12">
-              {t("sections.organizingCommittee")}
+              {t("organizers.committee.title")}
             </Typography>
             <CommitteeMembersList
               members={members}
@@ -124,7 +124,7 @@ const Home = (props: Props) => {
           </div>
           <div>
             <Typography as="h3" variant="subheading">
-              {t("sections.organizersSponsors")}
+              {t("organizers.sponsors.title")}
             </Typography>
             <Typography className="md:leading-7 md:text-xl md:mx-auto text-gray-700 lg:w-3/4 text-center mt-4">
               {site.sponsorNote}
@@ -136,7 +136,7 @@ const Home = (props: Props) => {
           </div>
           <div>
             <Typography as="h3" variant="subheading">
-              {t("sections.technicalProgramCommittee")}
+              {t("organizers.tpc.title")}
             </Typography>
             <TpcMembersList members={tpcMembers} className="container mt-8 mx-auto lg:w-3/4" />
           </div>
@@ -145,7 +145,7 @@ const Home = (props: Props) => {
       <section id="previous-events" className="pt-12 bg-gray-100">
         <div className="container mx-auto px-4 pb-12 xl:w-2/3">
           <Typography as="h2" variant="heading">
-            {t("sections.previousEvents")}
+            {t("previousEvents.title")}
           </Typography>
           <Flex direction="column-reverse" justify="center" align="center" className="xl:flex-row">
             <div className="py-12 text-gray-600 xl:w-1/2 ">
@@ -153,7 +153,7 @@ const Home = (props: Props) => {
                 {site.previousEvents.map((event) => (
                   <li className="mb-4" key={event.year}>
                     <Link variant="text" isExternal href={event.url} target="_blank">
-                      {t("previous.label", { edition: event.edition, year: event.year })}
+                      {t("previousEvents.label", { edition: event.edition, year: event.year })}
                     </Link>
                   </li>
                 ))}

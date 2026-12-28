@@ -43,7 +43,7 @@ export const VideoConfCard = (props: Props) => {
             >
               <FontAwesomeIcon icon={faQuestionCircle} className="mr-4" />
               <FontAwesomeIcon icon={faFilePdf} className="mr-4" />
-              {t("guide")}
+              {t("guide.label")}
             </Link>
           </div>
         </div>

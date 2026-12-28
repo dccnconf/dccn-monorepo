@@ -11,10 +11,10 @@ export const Footer = () => {
   const { t } = useTranslation("common");
 
   const groups = [
-    { label: t("nav.conference"), href: `/${site.year}`, items: conference },
-    { label: t("nav.authors"), href: `/${site.year}/authors`, items: [] },
-    { label: t("nav.program"), href: `/${site.year}/program`, items: program },
-    { label: t("nav.support"), href: `/${site.year}/support`, items: [] },
+    { label: t("nav.conference.label"), href: `/${site.year}`, items: conference },
+    { label: t("nav.authors.label"), href: `/${site.year}/authors`, items: [] },
+    { label: t("nav.program.label"), href: `/${site.year}/program`, items: program },
+    { label: t("nav.support.label"), href: `/${site.year}/support`, items: [] },
   ];
 
   return (
@@ -29,7 +29,7 @@ export const Footer = () => {
             />
             DCCN'{site.year}
           </Link>
-          <div className="text-xs font-medium">{t("footer.allRights")}</div>
+          <div className="text-xs font-medium">{t("footer.allRights.label")}</div>
         </div>
         <nav className="grid sm:grid-cols-4 gap-8 lg:gap-12 order-1 md:order-2">
           {groups.map((group) => (

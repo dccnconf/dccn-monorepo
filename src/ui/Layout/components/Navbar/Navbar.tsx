@@ -109,7 +109,7 @@ export const Navbar = (props: Props) => {
                 className="block bg-gray-200 py-5 px-8 font-medium"
               >
                 <FontAwesomeIcon icon={faEnvelope} className="text-indigo-600 mr-3" />
-                {t("nav.contact")}
+                {t("nav.contact.label")}
               </Link>
             )}
           </div>
@@ -138,13 +138,13 @@ export const Navbar = (props: Props) => {
           <FontAwesomeIcon icon={open === "mobile" ? faXmark : faBars} size="lg" />
         </button>
         <nav className="hidden md:flex space-x-10">
-          {dropdown("conference", t("nav.conference"))}
+          {dropdown("conference", t("nav.conference.label"))}
           <Link className={style("authors")} href={`/${site.year}/authors`} onClick={close}>
-            {t("nav.authors")}
+            {t("nav.authors.label")}
           </Link>
-          {dropdown("program", t("nav.program"))}
+          {dropdown("program", t("nav.program.label"))}
           <Link className={style("support")} href={`/${site.year}/support`} onClick={close}>
-            {t("nav.support")}
+            {t("nav.support.label")}
           </Link>
         </nav>
         <div className="hidden md:flex md:flex-1 lg:w-0" />
@@ -156,16 +156,16 @@ export const Navbar = (props: Props) => {
           )}
           <div className="border-t pt-5 grid gap-4 font-medium">
             <Link href={`/${site.year}`} onClick={close}>
-              {t("nav.conference")}
+              {t("nav.conference.label")}
             </Link>
             <Link href={`/${site.year}/authors`} onClick={close}>
-              {t("nav.authors")}
+              {t("nav.authors.label")}
             </Link>
             <Link href={`/${site.year}/program`} onClick={close}>
-              {t("nav.program")}
+              {t("nav.program.label")}
             </Link>
             <Link href={`/${site.year}/support`} onClick={close}>
-              {t("nav.contact")}
+              {t("nav.contact.label")}
             </Link>
           </div>
         </nav>
