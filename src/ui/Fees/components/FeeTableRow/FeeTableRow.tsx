@@ -14,7 +14,7 @@ export const FeeTableRow = (props: Props) => {
     <tr>
       <FeeTableCell variant="category">{fee.category}</FeeTableCell>
       <FeeTableCell variant="price">
-        {regular.amount} {regular.currency}{" "}
+        {t("fees.price.label", { amount: regular.amount, currency: regular.currency })}{" "}
         {regular.vat && (
           <div className="font-normal">
             {t("fees.inclVat.label", {
@@ -27,7 +27,7 @@ export const FeeTableRow = (props: Props) => {
       </FeeTableCell>
       <FeeTableCell variant="price">
         <div className="text-green-700">
-          {ieee.amount} {ieee.currency}{" "}
+          {t("fees.price.label", { amount: ieee.amount, currency: ieee.currency })}{" "}
           {discount !== undefined && (
             <span className="text-sm text-green-500 font-bold">-{discount.toFixed(0)}%</span>
           )}

@@ -43,6 +43,7 @@
     },
     "vat": { "note": "В указанные ниже регистрационные взносы включён НДС 20%." },
     "payment": { "label": "Реквизиты для оплаты" },
+    "price": { "label": "{{amount}} {{currency}}" },
     "columns": {
       "participants": { "title": "УЧАСТНИКИ" },
       "noIeee": { "title": "БЕЗ ЧЛЕНСТВА IEEE" },

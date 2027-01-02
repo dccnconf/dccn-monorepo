@@ -43,6 +43,7 @@
     },
     "vat": { "note": "Registration fees below include VAT tax 20%." },
     "payment": { "label": "Payment details" },
+    "price": { "label": "{{amount}} {{currency}}" },
     "columns": {
       "participants": { "title": "PARTICIPANTS" },
       "noIeee": { "title": "NO IEEE MEMBERSHIP" },
